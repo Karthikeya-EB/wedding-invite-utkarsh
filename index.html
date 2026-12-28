@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="ice">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Utkarsh &amp; Sakshi's engagement</title>
-<meta name="claude:search" content="An animated engagement invitation for Utkarsh and Sakshi, 16 January 2027 in Hisar. An ice-blue embroidered lace envelope held shut by a diamond ring: tap the ring and it opens into the invitation. Also known as a digital engagement card, sagai invite or e-invite.">
+<meta name="claude:search" content="An animated engagement invitation for Utkarsh and Sakshi, 16 January 2027 in Hisar. An embroidered lace envelope held shut by a diamond ring: tap the ring and it opens into the invitation. It comes in five colour looks: ice blue, lavender, blush, midnight and maroon. Also known as a digital engagement card, sagai invite or e-invite.">
 <meta name="description" content="Together with their families, Utkarsh and Sakshi invite you to their engagement on Saturday, 16 January 2027, in Hisar.">
 <meta property="og:title" content="Utkarsh &amp; Sakshi are getting engaged">
 <meta property="og:description" content="Saturday, 16 January 2027, Hisar. Tap the ring to open your invitation.">
@@ -16,36 +16,48 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#c6d8ed">
-<link rel="preload" as="image" href="assets/flap-top.webp">
-<link rel="preload" as="image" href="assets/ring.webp">
+<script>
+/* The look is set on <html data-look>. A link ending in #lavender, #blush, #midnight or #maroon shows that one; #choose opens the swatches. */
+{ const h = location.hash.slice(1), root = document.documentElement; if (/^(ice|lavender|blush|midnight|maroon)$/.test(h)) root.dataset.look = h; }
+</script>
 <style>
 @font-face{font-family:Tiro;src:url(assets/tiro.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Tiro;font-style:italic;src:url(assets/tiro-italic.woff2) format("woff2");font-display:swap}
 :root{
   color-scheme:light;
-  --silk:#f7fafe; --ice:#c9daee; --ice-deep:#a9c1df; --navy:#2f4f86; --ink:#2a4270; --soft:#4d658f; --rose:#b8566f;
+  --paper:#f7fafe; --band:#c9daee; --dash:#a9c1df; --title:#2f4f86; --ink:#2a4270; --soft:#4d658f; --cast:47,79,134;
+  --end:#2f4f86; --end-ink:#eaf1fb; --tag:#fdfeff; --tag2:#e9f1fa; --btn:#f7fafe; --btn-ink:#2f4f86;
+  --tile:url(assets/tile.webp); --strip:url(assets/strip.webp);
   /* the envelope and the first card share one box, so the flaps open straight onto the card */
   --h:100svh; --w:100vw;
   --bw:min(var(--w),calc(var(--h)*.6)); --bh:min(var(--h),calc(var(--w)/.49)); --u:min(calc(var(--bw)/100),calc(var(--bh)/182));
 }
 @media(min-width:640px){:root{--h:95svh}}
+[data-look=lavender]{--paper:#fbf9fe; --band:#d9d0ef; --dash:#b7a8dc; --title:#58428c; --ink:#46366f; --soft:#6a5a92; --cast:92,74,150;
+  --end:#4e3b7c; --end-ink:#f1ecfb; --tag:#fff; --tag2:#f0ebfa; --btn:#fbf9fe; --btn-ink:#58428c; --tile:url(assets/lavender/tile.webp); --strip:url(assets/lavender/strip.webp)}
+[data-look=blush]{--paper:#fffaf8; --band:#f6dbde; --dash:#dfa9b3; --title:#923050; --ink:#6f2a41; --soft:#8a5263; --cast:150,74,96;
+  --end:#7f2946; --end-ink:#fdeef0; --tag:#fffdfc; --tag2:#fbecec; --btn:#fffaf8; --btn-ink:#923050; --tile:url(assets/blush/tile.webp); --strip:url(assets/blush/strip.webp)}
+[data-look=midnight]{color-scheme:dark; --paper:#101b3a; --band:#1c2b58; --dash:#6f86bf; --title:#d8e2f4; --ink:#e4ebf8; --soft:#aebddd; --cast:2,6,22;
+  --end:#0a1229; --end-ink:#e4ebf8; --tag:#24366c; --tag2:#182650; --btn:#dbe4f5; --btn-ink:#1b2a57; --tile:url(assets/midnight/tile.webp); --strip:url(assets/midnight/strip.webp)}
+[data-look=maroon]{color-scheme:dark; --paper:#4d0d21; --band:#69142e; --dash:#c49a5c; --title:#f0d08e; --ink:#fbeed8; --soft:#e6c9a2; --cast:24,2,8;
+  --end:#33070f; --end-ink:#fbeed8; --tag:#7c1a38; --tag2:#5c1029; --btn:#f0d49c; --btn-ink:#5a1026; --tile:url(assets/maroon/tile.webp); --strip:url(assets/maroon/strip.webp)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{background:var(--silk)}
-body{margin:0;background:var(--silk);color:var(--ink);font:17px/1.6 Tiro,"Tiro Devanagari Hindi",Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Tiro,"Tiro Devanagari Hindi",Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 body.sealed{overflow:hidden;height:100svh}
 img{display:block;max-width:100%}
 p,h1,h2{margin:0;font-weight:400}
-a{color:var(--navy)}
-:focus-visible{outline:2px solid var(--navy);outline-offset:4px;border-radius:6px}
+a{color:var(--title)}
+:focus-visible{outline:2px solid var(--title);outline-offset:4px;border-radius:6px}
 
 /* ---------- first card ---------- */
-.hero{position:relative;height:100svh;display:grid;place-items:center;background:var(--ice) url(assets/tile.webp) 50% 50%/130px}
-.card{position:relative;width:var(--bw);height:var(--bh);background:var(--silk);text-align:center;box-shadow:0 14px 44px rgba(47,79,134,.22)}
+.hero{position:relative;height:100svh;display:grid;place-items:center;background:var(--band) var(--tile) 50% 50%/130px}
+.card{position:relative;width:var(--bw);height:var(--bh);background:var(--paper);text-align:center;box-shadow:0 14px 44px rgba(var(--cast),.22)}
 .card>.lace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .words{position:absolute;inset:11.5% 11% 9%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ganesh{width:calc(var(--u)*25);height:auto}
-.namah{font-size:calc(var(--u)*4.9);line-height:1.3;color:var(--navy);margin-top:calc(var(--u)*1)}
+.namah{font-size:calc(var(--u)*4.9);line-height:1.3;color:var(--title);margin-top:calc(var(--u)*1)}
 .with{font-style:italic;font-size:max(14px,calc(var(--u)*4.1));line-height:1.35;color:var(--soft);margin-top:calc(var(--u)*4)}
 .names{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:calc(var(--u)*1)}
 .names .a{width:calc(var(--u)*56);height:auto;transform:translateX(calc(var(--u)*-3))}
@@ -53,37 +65,37 @@ a{color:var(--navy)}
 .slot{position:relative;width:calc(var(--u)*25);aspect-ratio:320/394;margin:calc(var(--u)*-5.5) 0 calc(var(--u)*-5)}
 .slot .amp{position:absolute;left:25%;top:36%;width:50%;height:auto}
 .slot canvas{position:absolute;inset:0;width:100%;height:100%}
-.engaged{font-size:max(17px,calc(var(--u)*5.4));line-height:1.25;color:var(--navy);margin-top:calc(var(--u)*1)}
+.engaged{font-size:max(17px,calc(var(--u)*5.4));line-height:1.25;color:var(--title);margin-top:calc(var(--u)*1)}
 .when{font-size:max(15px,calc(var(--u)*4.3));line-height:1.45;margin-top:calc(var(--u)*3)}
 
 /* ---------- the sections below ---------- */
 section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justify-items:center;text-align:center;gap:18px}
-.ribbon{position:relative;z-index:2;height:44px;margin:-22px 0;background:url(assets/strip.webp) 50% 0/auto 100% repeat-x;pointer-events:none}
-.shlok{font-size:clamp(1.3rem,5.6vw,1.95rem);line-height:1.75;color:var(--navy);max-width:24em}
+.ribbon{position:relative;z-index:2;height:44px;margin:-22px 0;background:var(--strip) 50% 0/auto 100% repeat-x;pointer-events:none}
+.shlok{font-size:clamp(1.3rem,5.6vw,1.95rem);line-height:1.75;color:var(--title);max-width:24em}
 .shlok span{display:block}
 .mean{font-style:italic;color:var(--soft);max-width:32ch;text-wrap:balance}
 .invite{font-size:clamp(1.1rem,4.4vw,1.3rem);line-height:1.65;max-width:27em;text-wrap:balance}
-.blue{background:var(--ice) url(assets/tile.webp) 50% 0/130px}
+.blue{background:radial-gradient(closest-side,var(--band) 62%,transparent),var(--tile) 50% 0/130px,var(--band)}
 .date{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(8px,3vw,28px);width:min(100%,560px)}
 .date span{font-size:clamp(1.05rem,4.7vw,1.5rem);line-height:1.3}
 .date span:first-child{text-align:right}.date span:last-child{text-align:left}
 .date img{width:clamp(150px,42vw,230px);height:auto}
-.togo{font-size:clamp(1.15rem,4.8vw,1.4rem);color:var(--navy)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:999px;font:inherit;text-decoration:none;cursor:pointer;color:var(--navy);background:var(--silk);border:0;
-  box-shadow:0 3px 10px rgba(60,92,140,.28);outline:1.5px dashed var(--ice-deep);outline-offset:-6px;transition:background .2s}
-.btn:hover{background:#fff}.btn:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.togo{font-size:clamp(1.15rem,4.8vw,1.4rem);color:var(--title)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:999px;font:inherit;text-decoration:none;cursor:pointer;color:var(--btn-ink);background:var(--btn);border:0;
+  box-shadow:0 3px 10px rgba(var(--cast),.28);outline:1.5px dashed var(--dash);outline-offset:-6px;transition:filter .2s}
+.btn:hover{filter:brightness(1.04)}.btn:focus-visible{outline:2px solid var(--title);outline-offset:3px}
 .place{position:relative;width:min(100%,520px);aspect-ratio:900/760}
 .place>.lace{position:absolute;inset:0;width:100%;height:100%}
 .place div{position:absolute;inset:18% 14% 16%;display:grid;align-content:center;justify-items:center}
 .place div img{width:62%;height:auto}
 .place p{font-size:clamp(1.05rem,4.6vw,1.35rem);line-height:1.3}
-.venue{max-width:30ch;text-wrap:balance}.venue b{display:block;font-weight:400;font-size:1.35rem;line-height:1.3;color:var(--navy)}
-.end{background:var(--navy);color:#eaf1fb;padding-bottom:88px}
+.venue{max-width:30ch;text-wrap:balance}.venue b{display:block;font-weight:400;font-size:1.35rem;line-height:1.3;color:var(--title)}
+.end{background:var(--end);color:var(--end-ink);padding-bottom:88px}
 .end p{font-size:clamp(1.1rem,4.6vw,1.35rem);text-wrap:balance}
 .end img{width:min(100%,560px);height:auto}
 
 /* ---------- the envelope ---------- */
-#env{position:fixed;inset:0 0 auto;height:100svh;z-index:10;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:var(--ice) url(assets/tile.webp) 50% 50%/130px;transition:background-color .5s}
+#env{position:fixed;inset:0 0 auto;height:100svh;z-index:10;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:var(--band) var(--tile) 50% 50%/130px;transition:background-color .5s}
 .fold{position:relative;width:var(--bw);height:var(--bh);perspective:calc(var(--bw)*3);opacity:0;transition:opacity .7s}
 .ready .fold{opacity:1}
 .flap{position:absolute;will-change:transform}
@@ -92,7 +104,7 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
 .bottom{left:0;bottom:0;width:100%;height:55.56%;transform-origin:50% 100%;z-index:3}
 .left{left:0;top:0;width:64%;height:100%;transform-origin:0 50%;z-index:1}
 .right{right:0;top:0;width:64%;height:100%;transform-origin:100% 50%;z-index:2}
-.shade{position:absolute;inset:0;background:radial-gradient(closest-side,rgba(47,79,134,.10),rgba(47,79,134,.46));box-shadow:0 18px 50px rgba(47,79,134,.35)}
+.shade{position:absolute;inset:0;background:radial-gradient(closest-side,rgba(var(--cast),.10),rgba(var(--cast),.46));box-shadow:0 18px 50px rgba(var(--cast),.35)}
 .open#env{background-color:transparent;background-image:none;pointer-events:none}
 .open .shade{opacity:0;transition:opacity 1.3s .35s}
 .open .flap{transition:transform 1.5s cubic-bezier(.45,.05,.25,1),opacity .5s 1.15s;opacity:0}
@@ -100,8 +112,8 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
 .open .bottom{transform:rotateX(-172deg);transition-delay:.14s,1.25s}
 .open .left{transform:rotateY(-172deg);transition-delay:.32s,1.4s}
 .open .right{transform:rotateY(172deg);transition-delay:.32s,1.4s}
-.tag{position:absolute;left:50%;top:71.5%;translate:-50% 0;z-index:6;width:max-content;max-width:78%;padding:calc(var(--u)*2.6) calc(var(--u)*6.5);text-align:center;color:var(--navy);background:linear-gradient(#fdfeff,#e9f1fa);border-radius:calc(var(--u)*1.6);
-  box-shadow:0 2px 3px rgba(60,92,140,.35),0 8px 18px rgba(60,92,140,.28);outline:1.5px dashed var(--ice-deep);outline-offset:calc(var(--u)*-1.3);font-size:max(15px,calc(var(--u)*4.4));line-height:1.35;transition:opacity .35s}
+.tag{position:absolute;left:50%;top:71.5%;translate:-50% 0;z-index:6;width:max-content;max-width:78%;padding:calc(var(--u)*2.6) calc(var(--u)*6.5);text-align:center;color:var(--title);background:linear-gradient(var(--tag),var(--tag2));border-radius:calc(var(--u)*1.6);
+  box-shadow:0 2px 3px rgba(var(--cast),.35),0 8px 18px rgba(var(--cast),.28);outline:1.5px dashed var(--dash);outline-offset:calc(var(--u)*-1.3);font-size:max(15px,calc(var(--u)*4.4));line-height:1.35;transition:opacity .35s}
 .tag b{display:block;font-weight:400;font-size:1.25em}
 .opening .tag{opacity:0}
 #ring{position:absolute;z-index:7;left:50%;top:50.3%;width:calc(var(--u)*33);aspect-ratio:320/394;translate:-50% -18.5%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -109,6 +121,21 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
 .glint{position:absolute;width:26%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;background:radial-gradient(circle,#fff 0 6%,rgba(255,255,255,.55) 9%,transparent 30%),linear-gradient(#fff,#fff) 50%/3% 100% no-repeat,linear-gradient(#fff,#fff) 50%/100% 3% no-repeat;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);animation:glint 3.4s var(--t,0s) infinite;opacity:0}
 @keyframes glint{0%,62%,100%{opacity:0;transform:scale(.2) rotate(0)}76%{opacity:1;transform:scale(1) rotate(40deg)}90%{opacity:0;transform:scale(.3) rotate(70deg)}}
 #petals{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+
+/* ---------- choosing a look ---------- */
+#looks{display:none}
+.fit{--h:calc(100svh - 92px)}
+.fit .hero,.fit #env{height:calc(100svh - 92px)}
+#swap{position:fixed;right:12px;bottom:12px;z-index:31;display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 16px 6px 8px;border:0;border-radius:999px;font:15px/1 Tiro,Georgia,serif;color:var(--btn-ink);background:var(--btn);box-shadow:0 2px 12px rgba(var(--cast),.45);cursor:pointer}
+#swap i{width:32px;height:32px;border-radius:50%;background:conic-gradient(#c6d7ed 0 20%,#cdc3e8 0 40%,#f3d0d4 0 60%,#1f2f5c 0 80%,#761630 0);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),0 0 0 1px var(--dash)}
+.choosing #swap{bottom:104px;padding-left:16px}.choosing #swap i{display:none}
+.choosing body{padding-bottom:92px}
+.choosing #looks{position:fixed;inset:auto 0 0;z-index:30;height:92px;display:flex;justify-content:center;gap:2px;padding:8px 6px;background:var(--paper);box-shadow:0 -4px 20px rgba(var(--cast),.3)}
+#looks button{flex:0 1 84px;min-width:0;padding:4px 0;border:0;border-radius:12px;background:none;color:var(--ink);font:14px/1.2 Tiro,Georgia,serif;cursor:pointer}
+#looks i{display:block;width:42px;height:42px;margin:0 auto 5px;border-radius:50%;background:radial-gradient(circle,var(--lotus) 0 22%,var(--cloth) 24%);border:3px double var(--thread);box-shadow:0 0 0 1px var(--dash)}
+#looks [aria-pressed=true] i{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--title)}
+#looks [aria-busy=true] i{animation:busy .8s infinite alternate}
+@keyframes busy{to{opacity:.4}}
 
 /* ---------- the reveal ---------- */
 .sew{-webkit-mask:linear-gradient(100deg,#000 47%,transparent 53%) 100% 0/220% 100% no-repeat;mask:linear-gradient(100deg,#000 47%,transparent 53%) 100% 0/220% 100% no-repeat}
@@ -123,15 +150,15 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
 <main id="card">
   <div class="hero">
     <div class="card">
-      <img class="lace" src="assets/frame.webp" alt="">
+      <img class="lace" data-art="frame" alt="">
       <div class="words">
-        <img class="ganesh up" style="--d:.1s" src="assets/ganesh.webp" width="520" height="542" alt="Shri Ganesh">
+        <img class="ganesh up" style="--d:.1s" data-art="ganesh" width="520" height="542" alt="Shri Ganesh">
         <p class="namah up" style="--d:.3s" lang="hi">॥ श्री गणेशाय नमः ॥</p>
         <p class="with up" style="--d:.55s">Together with their families</p>
         <h1 class="names">
-          <img class="a sew" style="--d:.8s" src="assets/utkarsh.webp" width="820" height="356" alt="Utkarsh">
-          <span class="slot" id="slot"><img class="amp up" style="--d:1.5s" src="assets/amp.webp" width="324" height="346" alt="and"></span>
-          <img class="b sew" style="--d:1.7s" src="assets/sakshi.webp" width="756" height="410" alt="Sakshi">
+          <img class="a sew" style="--d:.8s" data-art="utkarsh" width="820" height="356" alt="Utkarsh">
+          <span class="slot" id="slot"><img class="amp up" style="--d:1.5s" data-art="amp" width="324" height="346" alt="and"></span>
+          <img class="b sew" style="--d:1.7s" data-art="sakshi" width="756" height="410" alt="Sakshi">
         </h1>
         <p class="engaged up" style="--d:2.5s">are getting engaged</p>
         <p class="when up" style="--d:2.75s">Saturday, 16 January 2027<br>Hisar, Haryana</p>
@@ -148,7 +175,7 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
 
   <div class="ribbon"></div>
   <section class="blue" aria-label="Date">
-    <div class="date"><span>Saturday</span><img src="assets/d16.webp" width="454" height="367" alt="16"><span>January 2027</span></div>
+    <div class="date"><span>Saturday</span><img data-art="d16" width="454" height="367" alt="16"><span>January 2027</span></div>
     <p class="togo" id="togo"></p>
     <a class="btn" id="cal" target="_blank" rel="noopener" href="#">Add to calendar</a>
   </section>
@@ -156,8 +183,8 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
   <div class="ribbon"></div>
   <section aria-label="Venue">
     <div class="place">
-      <img class="lace" src="assets/oval.webp" alt="">
-      <div><img src="assets/hisar.webp" width="604" height="345" alt="Hisar"><p>Haryana</p></div>
+      <img class="lace" data-art="oval" alt="">
+      <div><img data-art="hisar" width="604" height="345" alt="Hisar"><p>Haryana</p></div>
     </div>
     <p class="venue" id="venue">We'll add the venue and timings here soon.</p>
     <a class="btn" id="map" target="_blank" rel="noopener" href="#" hidden>Open in Maps</a>
@@ -166,7 +193,7 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
   <div class="ribbon"></div>
   <section class="end">
     <p>We can't wait to celebrate with you.</p>
-    <img src="assets/signoff.webp" width="1240" height="300" alt="Utkarsh and Sakshi">
+    <img data-art="signoff" width="1240" height="300" alt="Utkarsh and Sakshi">
     <a class="btn" id="rsvp" target="_blank" rel="noopener" href="#" hidden>RSVP on WhatsApp</a>
     <button class="btn" id="again" type="button">Seal the envelope again</button>
   </section>
@@ -175,15 +202,17 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
 <div id="env">
   <div class="fold" id="fold">
     <div class="shade"></div>
-    <div class="flap left"><img src="assets/flap-left.webp" alt=""></div>
-    <div class="flap right"><img src="assets/flap-right.webp" alt=""></div>
-    <div class="flap bottom"><img src="assets/flap-bottom.webp" alt=""></div>
-    <div class="flap top"><img src="assets/flap-top.webp" alt=""></div>
+    <div class="flap left"><img data-art="flap-left" alt=""></div>
+    <div class="flap right"><img data-art="flap-right" alt=""></div>
+    <div class="flap bottom"><img data-art="flap-bottom" alt=""></div>
+    <div class="flap top"><img data-art="flap-top" alt=""></div>
     <p class="tag"><b>Utkarsh &amp; Sakshi</b><span id="hint">One moment</span></p>
     <button id="ring" type="button" aria-label="Open the invitation"><canvas id="gem" width="320" height="394"></canvas><i class="glint" style="left:38%;top:14%"></i><i class="glint" style="left:63%;top:20%;--t:1.5s"></i></button>
   </div>
 </div>
 <canvas id="petals" aria-hidden="true"></canvas>
+<div id="looks" role="group" aria-label="Choose a colour"></div>
+<button id="swap" type="button" aria-expanded="false" aria-controls="looks"><i></i><span>Colours</span></button>
 
 <script>
 /* ===== Fill these in when they're decided. The page updates itself. ===== */
@@ -193,13 +222,22 @@ const EVENT = {
   venue: '',       // e.g. 'Name of the banquet hall'
   address: '',     // e.g. 'Street, Hisar, Haryana'
   map: '',         // Google Maps link to the venue
-  whatsapp: ''     // RSVP number with country code, e.g. '919800000000'
+  whatsapp: '',    // RSVP number with country code, e.g. '919800000000'
+  colours: true    // shows the Colours button; set to false once the final look is chosen (and put it on <html data-look>)
 };
 {
 const $ = id => document.getElementById(id), body = document.body, env = $('env'), ring = $('ring'), gem = $('gem'), slot = $('slot'), card = $('card');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms)), rand = (a, b) => a + Math.random() * (b - a);
 let state = 'loading';
+const LOOKS = {   // swatch: cloth, thread, lotus; petals: fill and edge, mostly the first, some of the second
+  ice:      { name: 'Ice blue', cloth: '#c6d7ed', thread: '#ffffff', lotus: '#f7d0d9', petals: [['#ffffff', '#a9c1df'], ['#f3cbd5', '#dba3b3']] },
+  lavender: { name: 'Lavender', cloth: '#cdc3e8', thread: '#ffffff', lotus: '#eec0e0', petals: [['#ffffff', '#b7a8dc'], ['#e6c3e4', '#c395c6']] },
+  blush:    { name: 'Blush',    cloth: '#f3d0d4', thread: '#fffcf7', lotus: '#e58ea0', petals: [['#fffaf4', '#dfa9b3'], ['#eb9fb0', '#cc7489']] },
+  midnight: { name: 'Midnight', cloth: '#1f2f5c', thread: '#d4dff2', lotus: '#7c9ae8', petals: [['#e9effa', '#9db0d8'], ['#8ea8ec', '#6681cb']] },
+  maroon:   { name: 'Maroon',   cloth: '#761630', thread: '#eece92', lotus: '#f08a8e', petals: [['#d8344f', '#a31b36'], ['#f3b340', '#cf8a1c']] }
+};
+let look = document.documentElement.dataset.look;
 
 /* ---------- date, calendar, venue ---------- */
 const [Y, M, D] = EVENT.date.split('-').map(Number);
@@ -222,7 +260,7 @@ if (EVENT.whatsapp) { $('rsvp').href = 'https://wa.me/' + EVENT.whatsapp.replace
 
 /* ---------- the ring: 35 ray-traced views, blended as it turns ---------- */
 const ANG = []; for (let a = -16; a <= 16; a += 2) ANG.push(a); for (let a = 24; a < 164; a += 8) ANG.push(a);
-const sheet = new Image(), g = gem.getContext('2d'), FW = 320, FH = 394;
+let sheet = new Image(); const g = gem.getContext('2d'), FW = 320, FH = 394;
 let turn = 0, spin = 0, lastDrawn = null;
 function drawRing(deg) {
   if (!sheet.naturalWidth) return;
@@ -237,7 +275,7 @@ function drawRing(deg) {
 /* ---------- jasmine and lotus petals ---------- */
 const pc = $('petals'), px = pc.getContext('2d'); let P = [], VW = 0, VH = 0;
 function size() { const r = Math.min(2, devicePixelRatio || 1); VW = innerWidth; VH = innerHeight; pc.width = VW * r; pc.height = VH * r; px.setTransform(r, 0, 0, r, 0, 0); }
-function petal(x, y, vx, vy, keep) { const pink = Math.random() < .3; P.push({ x, y, vx, vy, keep, r: rand(0, 6), vr: rand(-.03, .03), f: rand(0, 6), vf: rand(.015, .05), s: rand(5, 9), c: pink ? '#f3cbd5' : '#ffffff', e: pink ? '#dba3b3' : '#a9c1df', p: rand(0, 6) }); }
+function petal(x, y, vx, vy, keep) { const kind = Math.random() < .3 ? 1 : 0, [c, e] = LOOKS[look].petals[kind]; P.push({ kind, x, y, vx, vy, keep, r: rand(0, 6), vr: rand(-.03, .03), f: rand(0, 6), vf: rand(.015, .05), s: rand(5, 9), c, e, p: rand(0, 6) }); }
 function drawPetals(t) {
   px.clearRect(0, 0, VW, VH);
   P = P.filter(p => {
@@ -285,15 +323,41 @@ function seal() {
 }
 env.addEventListener('click', open); $('again').addEventListener('click', seal); addEventListener('resize', size); size();
 
-/* the envelope appears whole, once its lace has arrived */
-sheet.src = 'assets/ring.webp';
-const pics = [sheet, ...env.querySelectorAll('img'), document.querySelector('.card .lace')];
+/* ---------- dressing the page: every picture arrives before anything changes ---------- */
 const within = (ms, job) => Promise.race([job, new Promise(r => setTimeout(r, ms))]);   // a slow picture never locks the envelope
-const loaded = p => p.complete ? 1 : new Promise(r => { p.addEventListener('load', r); p.addEventListener('error', r); });
-within(15000, Promise.all(pics.map(loaded))).then(() => within(1200, Promise.all(pics.map(p => p.decode().catch(() => {}))))).then(() => {
-  requestAnimationFrame(loop); env.classList.add('ready'); $('hint').textContent = 'Tap the ring to open'; state = 'sealed';
-  if (location.hash === '#open') open();
-});
+const fetched = src => new Promise(r => { const p = new Image(); p.onload = p.onerror = () => r(p); p.src = src; });
+const arts = [...document.querySelectorAll('[data-art]')], from = n => 'assets/' + (n === 'ice' ? '' : n + '/');
+let latest = 0;
+async function wear(n) {
+  const turnNo = ++latest, bar = $('looks').querySelector(`[data-pick=${n}]`), first = state === 'loading';
+  bar.setAttribute('aria-busy', true);
+  // the envelope and card first; the lower sections follow on their own
+  const early = arts.filter(p => p.closest('.hero, #env')), ringSheet = fetched(from(n) + 'ring.webp');
+  const swap = async () => {
+    look = document.documentElement.dataset.look = n; arts.forEach(p => { p.src = from(n) + p.dataset.art + '.webp'; });
+    P.forEach(p => { [p.c, p.e] = LOOKS[n].petals[p.kind]; });
+    const s = await within(first ? 15000 : 3000, ringSheet); if (s) { sheet = s; lastDrawn = null; } else ringSheet.then(x => { if (look === n) { sheet = x; lastDrawn = null; } });
+    document.querySelector('[name=theme-color]').content = LOOKS[n].cloth;
+    for (const q of $('looks').children) q.setAttribute('aria-pressed', q.dataset.pick === n);
+    await within(1200, Promise.all(early.map(p => p.decode().catch(() => {}))));
+  };
+  await within(15000, Promise.all([ringSheet, ...early.map(p => fetched(from(n) + p.dataset.art + '.webp'))]));
+  bar.removeAttribute('aria-busy'); if (turnNo !== latest) return;
+  if (!first && !calm && document.startViewTransition) await document.startViewTransition(swap).updateCallbackDone.catch(() => {}); else await swap();
+}
+$('looks').innerHTML = Object.entries(LOOKS).map(([k, l]) => `<button type="button" data-pick="${k}" style="--cloth:${l.cloth};--thread:${l.thread};--lotus:${l.lotus}"><i></i>${l.name}</button>`).join('');
+function choosing(on) {
+  const root = document.documentElement, tall = card.firstElementChild, before = tall.offsetHeight;
+  root.classList.toggle('choosing', on); root.classList.toggle('fit', on && scrollY < 40);       // at the top, the envelope makes room for the swatches
+  if (scrollY >= 40) scrollBy({ top: tall.offsetHeight - before, behavior: 'instant' });
+  $('swap').setAttribute('aria-expanded', on); $('swap').lastElementChild.textContent = on ? 'Done' : 'Colours';
+}
+$('swap').hidden = !EVENT.colours;
+$('swap').addEventListener('click', () => choosing(!document.documentElement.classList.contains('choosing')));
+$('looks').addEventListener('click', e => { const q = e.target.closest('button'); if (!q) return; wear(q.dataset.pick); try { history.replaceState(null, '', '#' + q.dataset.pick); } catch {} });   // the link now carries the choice
+addEventListener('hashchange', () => { const n = location.hash.slice(1); if (EVENT.colours && n === 'choose') choosing(true); if (LOOKS[n] && n !== look) wear(n); });
+if (EVENT.colours && location.hash === '#choose') choosing(true);
+wear(look).then(() => { requestAnimationFrame(loop); env.classList.add('ready'); $('hint').textContent = 'Tap the ring to open'; if (state === 'loading') state = 'sealed'; });
 }
 </script>
 </body>
