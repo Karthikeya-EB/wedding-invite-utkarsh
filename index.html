@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-open="envelope" data-look="blush" data-font="classic">
+<html lang="en" data-open="envelope" data-look="blush" data-font="classic" data-text="cormorant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,14 +17,18 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fdeceb">
 <script>
-/* The opening, the colours and the lettering are set on <html>. A link such as #curtains-gold-allura chooses all three. */
-const CHOICES = { open: ['envelope', 'curtains'], look: ['blush', 'ice', 'gold'], font: ['classic', 'babylonica', 'allura', 'signature'] };
+/* The opening, the colours, the cursive font and the normal font are set on <html>. A link such as #curtains-gold-allura-lora chooses all four. */
+const CHOICES = { open: ['envelope', 'curtains'], look: ['blush', 'ice', 'gold'], font: ['classic', 'babylonica', 'allura', 'signature'], text: ['cormorant', 'lora', 'vintage'] };
 const asked = () => Object.fromEntries(location.hash.slice(1).split('-').flatMap(w => Object.keys(CHOICES).filter(k => CHOICES[k].includes(w)).map(k => [k, w])));
 Object.assign(document.documentElement.dataset, asked());
 </script>
 <style>
-@font-face{font-family:Tiro;src:url(assets/tiro.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Tiro;font-style:italic;src:url(assets/tiro-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:cormorant;src:url(assets/type/cormorant.woff2) format("woff2");font-display:swap}
+@font-face{font-family:cormorant;font-style:italic;src:url(assets/type/cormorant-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:lora;src:url(assets/type/lora.woff2) format("woff2");font-display:swap}
+@font-face{font-family:lora;font-style:italic;src:url(assets/type/lora-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:vintage;src:url(assets/type/vintage.woff2) format("woff2");font-display:swap}
+@font-face{font-family:vintage;font-style:italic;src:url(assets/type/vintage-italic.woff2) format("woff2");font-display:swap}
 :root{
   color-scheme:light;
   --paper:#fffaf8; --cloth:#fdeceb; --clear:rgba(253,236,235,0); --dash:#dfa9b3; --title:#923050; --ink:#6f2a41; --soft:#8a5263; --cast:150,74,96; --tile:url(assets/blush/tile.webp); --valance:url(assets/blush/pelmet.webp);
@@ -32,13 +36,17 @@ Object.assign(document.documentElement.dataset, asked());
   --bw:min(100vw,calc(var(--h)*.6)); --bh:min(var(--h),calc(100vw/.49)); --u:min(calc(var(--bw)/100),calc(var(--bh)/182));
   --ew:min(92vw,calc(var(--bw)*1.1),calc(var(--h)*.72));      /* the envelope, 1000 x 800 */
 }
+/* the normal text; --k and --n even out the sizes, because these typefaces run small and large */
+[data-text=cormorant],[data-pick=cormorant]{--text:cormorant;--k:1.18;--n:1.05;--lh:1.18}
+[data-text=lora],[data-pick=lora]{--text:lora;--k:.97;--n:1.02;--lh:1.38}
+[data-text=vintage],[data-pick=vintage]{--text:vintage;--k:1;--n:.98;--lh:1.34}
 [data-look=ice]{--paper:#f7fafe; --cloth:#dfeaf7; --clear:rgba(223,234,247,0); --dash:#a9c1df; --title:#2f4f86; --ink:#2a4270; --soft:#4d658f; --cast:47,79,134; --tile:url(assets/ice/tile.webp); --valance:url(assets/ice/pelmet.webp)}      /* ice silk, white lace, navy */
 [data-look=gold]{--paper:#efe3d3; --cloth:#e3d3bf; --clear:rgba(227,211,191,0); --dash:#b8986b; --title:#4c4026; --ink:#594d35; --soft:#63573f; --cast:86,66,36; --tile:url(assets/gold/tile.webp); --valance:url(assets/gold/pelmet.webp)}      /* cream, sand, bronze and olive */
 @media(min-width:640px){:root{--h:95svh}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--cloth)}
-body{margin:0;color:var(--ink);font:17px/1.6 Tiro,"Tiro Devanagari Hindi",Georgia,serif;font-synthesis:none;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--text),Georgia,serif;font-variant-numeric:lining-nums;font-synthesis:none;overflow-x:clip;-webkit-text-size-adjust:100%}
 body{overflow:hidden;height:100svh}
 img{display:block;max-width:100%}
 p,h1,h2{margin:0;font-weight:400}
@@ -52,13 +60,13 @@ a{color:var(--title)}
 [data-open=envelope] .sealed .card{visibility:hidden}.sealed .opening .card{visibility:visible;will-change:transform,clip-path}
 .card>.lace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* the whole invitation: everything a guest needs, on one card */
-.words{position:absolute;inset:13% 8% 21.4%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;font-size:max(13.4px,calc(var(--u)*4.1));line-height:1.35}
+.words{position:absolute;inset:13% 8% 21.4%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;font-size:calc(var(--k)*max(13.4px,var(--u)*4.1));line-height:var(--lh)}
 .words>*{width:100%;display:flex;flex-direction:column;align-items:center}
 .words img{max-width:none;object-fit:contain}
 .call{color:var(--soft)}
 .call img{width:calc(var(--u)*76);height:calc(var(--u)*24);margin:calc(var(--u)*.6) 0 calc(var(--u)*-1)}
-.names{color:var(--title);line-height:1.2}
-.names b{font-weight:400;font-size:calc(var(--u)*6.5);letter-spacing:.13em;text-indent:.13em;white-space:nowrap}
+.names{color:var(--title);line-height:calc(1.22/var(--n))}
+.names b{font-weight:400;font-size:calc(var(--n)*var(--u)*6.5);letter-spacing:.13em;text-indent:.13em;white-space:nowrap}
 .names i{display:flex;align-items:center;gap:calc(var(--u)*3);margin:calc(var(--u)*.2) 0 calc(var(--u)*2.2)}
 .names i::before,.names i::after{content:"";width:calc(var(--u)*15);height:1px;background:var(--dash)}
 .names i img{width:calc(var(--u)*13.5);height:calc(var(--u)*8)}
@@ -66,14 +74,14 @@ a{color:var(--title)}
 .when span{display:block}.when small{display:block;font-size:max(11px,.76em);font-style:italic;color:var(--soft);line-height:1.2;white-space:nowrap}
 .when .day{padding:0 calc(var(--u)*3);border:solid var(--dash);border-width:0 1px}
 .when .day img{width:calc(var(--u)*17);height:calc(var(--u)*10.5);margin:0 auto calc(var(--u)*1)}
-.venue b{font-weight:400;font-size:1.28em;letter-spacing:.1em;text-indent:.1em;line-height:1.35;color:var(--title);text-transform:uppercase}
+.venue b{font-weight:400;font-size:1.28em;letter-spacing:.1em;text-indent:.1em;color:var(--title);text-transform:uppercase}
 .venue span{max-width:calc(var(--u)*54);text-wrap:balance}
 .links{position:absolute;left:0;right:0;bottom:2.3%;display:flex;justify-content:center;gap:max(8px,calc(var(--u)*2.4))}      /* on the terrace, in front of the railing */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 calc(var(--u)*4.6);border-radius:999px;font-size:max(14px,calc(var(--u)*3.8));line-height:1.2;white-space:nowrap;text-decoration:none;color:var(--title);background:var(--paper);box-shadow:0 3px 10px rgba(var(--cast),.45);outline:1.5px dashed var(--dash);outline-offset:-5px;transition:filter .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 calc(var(--u)*4.6);border-radius:999px;font-size:calc(var(--k)*max(14px,var(--u)*3.8));line-height:1.2;white-space:nowrap;text-decoration:none;color:var(--title);background:var(--paper);box-shadow:0 3px 10px rgba(var(--cast),.45);outline:1.5px dashed var(--dash);outline-offset:-5px;transition:filter .2s}
 .btn:hover{filter:brightness(1.04)}.btn:focus-visible{outline:2px solid var(--title);outline-offset:3px}
 .again{position:absolute;left:50%;top:4.2%;width:40px;height:40px;margin:-20px 0 0 -20px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--paper);color:var(--title);cursor:pointer;box-shadow:0 2px 8px rgba(var(--cast),.35);outline:1.5px dashed var(--dash);outline-offset:-5px}      /* a brooch at the point of the arch */
 .again:focus-visible{outline:2px solid var(--title);outline-offset:3px}
-@media(max-height:480px){.words{inset:16.5% 6% 21.4%;font-size:10px;line-height:1.2}.call img{height:calc(var(--u)*21);margin:0 0 calc(var(--u)*-2)}.names b{font-size:calc(var(--u)*6)}.names i{margin:0}.names i img{height:calc(var(--u)*6.5)}.when small{font-size:8.5px;white-space:normal}.btn{min-height:28px;font-size:11px;padding:0 10px;outline-offset:-3px}.links{bottom:1.4%;gap:6px}.again{position:fixed;left:auto;right:4px;top:8px;margin:0}}      /* a phone turned sideways */
+@media(max-height:480px){[data-text=cormorant]{--k:1.06}.words .when{width:calc(var(--u)*86);font-size:.92em;white-space:nowrap}.words .when .day{padding:0 calc(var(--u)*2)}.words{inset:16.5% 6% 21.4%;font-size:calc(var(--k)*10px);line-height:calc(1.2/var(--k))}.call img{height:calc(var(--u)*21);margin:0 0 calc(var(--u)*-2)}.names b{font-size:calc(var(--n)*var(--u)*6)}.names i{margin:0}.names i img{height:calc(var(--u)*6.5)}.when small{font-size:8.5px;white-space:normal}.btn{min-height:28px;font-size:calc(var(--k)*11px);padding:0 10px;outline-offset:-3px}.links{bottom:1.4%;gap:6px}.again{position:fixed;left:auto;right:4px;top:8px;margin:0}}      /* a phone turned sideways */
 
 .env{position:absolute;left:50%;top:calc(50% - var(--ew)*.36);width:var(--ew);height:calc(var(--ew)*.8);margin-left:calc(var(--ew)*-.5);padding:0;border:0;background:none;opacity:0;transition:opacity .7s;--deep:calc(var(--ew)*3.4)}
 .ready .env{opacity:1}
@@ -90,7 +98,7 @@ a{color:var(--title)}
 .line.above{bottom:calc(50% + var(--ew)*.36 + max(18px,var(--ew)*.075))}
 .line.above img{width:calc(var(--ew)*.74);height:calc(var(--ew)*.14);object-fit:contain;object-position:50% 100%}
 .line.above::before{content:"";position:absolute;z-index:-1;inset:-34% calc(50% - var(--ew)*.56);background:radial-gradient(closest-side,var(--cloth) 70%,var(--clear))}      /* a quiet patch of cloth behind the names */
-.line.below{top:calc(50% + var(--ew)*.44 + max(20px,var(--ew)*.075));font-size:1.2rem;line-height:1.35;color:var(--title)}
+.line.below{top:calc(50% + var(--ew)*.44 + max(20px,var(--ew)*.075));font-size:calc(var(--k)*1.2rem);line-height:1.35;color:var(--title)}
 .done .env{visibility:hidden}
 .hero:not(.ready) .line.below{opacity:1;animation:late .5s 1s backwards}      /* only a slow connection ever sees "One moment" */
 @keyframes late{from{opacity:0}}
@@ -107,19 +115,19 @@ a{color:var(--title)}
 #pelmet{display:block}.pelmet{position:absolute;inset:0 0 auto;height:calc(var(--p)*350);background:var(--valance) 50% 0/calc(var(--p)*500) auto repeat-x}
 .pelmet img{position:absolute;left:50%;top:calc(var(--p)*38);width:calc(var(--p)*640);height:calc(var(--p)*122);object-fit:contain;max-width:none;translate:-50% 0}
 .clasp{position:absolute;left:50%;top:50%;width:var(--c);height:auto;margin:calc(var(--c)*-.5) 0 0 calc(var(--c)*-.5)}
-.pull{position:absolute;left:50%;top:calc(50% + var(--c)*.5 + 10px);translate:-50% 0;width:max-content;padding:11px 24px;border-radius:999px;background:var(--paper);outline:1.5px dashed var(--dash);outline-offset:-5px;box-shadow:0 3px 12px rgba(var(--cast),.5);font-size:1.12rem;line-height:1.3;transition:opacity .25s}
+.pull{position:absolute;left:50%;top:calc(50% + var(--c)*.5 + 10px);translate:-50% 0;width:max-content;padding:11px 24px;border-radius:999px;background:var(--paper);outline:1.5px dashed var(--dash);outline-offset:-5px;box-shadow:0 3px 12px rgba(var(--cast),.5);font-size:calc(var(--k)*1.12rem);line-height:1.3;transition:opacity .25s}
 .opening .pull{opacity:0}
 [data-open=curtains] .done #drapes{visibility:hidden}
 
 /* ---------- trying the options (goes away with EVENT.choice) ---------- */
-#opts{position:fixed;right:0;top:14svh;z-index:31;width:34px;height:90px;padding:0;border:0;border-radius:12px 0 0 12px;background:var(--title);color:var(--paper);font:15px/1 Tiro,Georgia,serif;letter-spacing:.03em;cursor:pointer;box-shadow:0 2px 12px rgba(var(--cast),.55);transition:opacity .3s,visibility .3s}
+#opts{position:fixed;right:0;top:14svh;z-index:31;width:34px;height:90px;padding:0;border:0;border-radius:12px 0 0 12px;background:var(--title);color:var(--paper);font:calc(var(--k)*15px)/1 var(--text),Georgia,serif;letter-spacing:.03em;cursor:pointer;box-shadow:0 2px 12px rgba(var(--cast),.55);transition:opacity .3s,visibility .3s}
 #opts span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);white-space:nowrap}      /* turned, not vertical type: Safari ignores that in buttons */
 #opts:focus-visible,#sheet button:focus-visible{outline:2px solid var(--title);outline-offset:3px}
 .busy #opts{opacity:0;visibility:hidden}
-#sheet{position:fixed;z-index:32;left:0;right:0;bottom:0;padding:16px 16px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:var(--paper);color:var(--ink);box-shadow:0 -6px 30px rgba(var(--cast),.45);display:grid;gap:12px}
+#sheet{position:fixed;z-index:32;left:0;right:0;bottom:0;padding:16px 16px max(16px,env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:var(--paper);color:var(--ink);box-shadow:0 -6px 30px rgba(var(--cast),.45);display:grid;gap:12px;max-height:calc(100svh - 12px);overflow:auto}
 #sheet fieldset{margin:0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:6px}
-#sheet legend{padding:0 0 5px;font-size:15px;line-height:1.3;color:var(--soft)}
-#sheet button{min-height:42px;padding:0 11px;border:1px solid var(--dash);border-radius:999px;background:none;color:var(--title);font:15px/1 Tiro,Georgia,serif;cursor:pointer}
+#sheet legend{padding:0 0 5px;font-size:calc(var(--k)*15px);line-height:1.3;color:var(--soft)}
+#sheet button{min-height:42px;padding:0 11px;border:1px solid var(--dash);border-radius:999px;background:none;color:var(--title);font:calc(var(--k)*15px)/1 var(--text),Georgia,serif;cursor:pointer}
 #sheet [aria-pressed=true]{background:var(--title);border-color:var(--title);color:var(--paper)}
 #sheet.wait{cursor:progress}#sheet.wait [aria-pressed=true]{opacity:.55}
 #sheet #shut{position:absolute;right:12px;top:10px;padding:0 14px;border:0;text-decoration:underline;text-underline-offset:3px}
@@ -133,7 +141,7 @@ a{color:var(--title)}
 .shown .sew{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 1.4s var(--d,0s) ease-in-out,mask-position 1.4s var(--d,0s) ease-in-out}
 .up{opacity:0}
 .shown .up{opacity:1;transition:opacity .9s var(--d,0s)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body class="sealed">
@@ -176,7 +184,8 @@ a{color:var(--title)}
 <button id="opts" type="button" aria-expanded="false" aria-controls="sheet" hidden><span>Options</span></button>
 <div id="sheet" role="group" aria-label="Options" hidden>
   <fieldset data-of="look"><legend>Colours</legend><button type="button" data-pick="blush">Blush</button><button type="button" data-pick="ice">Ice blue</button><button type="button" data-pick="gold">Ivory and gold</button></fieldset>
-  <fieldset data-of="font"><legend>Lettering</legend><button type="button" data-pick="classic">Original</button><button type="button" data-pick="babylonica">Babylonica</button><button type="button" data-pick="allura">Allura</button><button type="button" data-pick="signature">Signature</button></fieldset>
+  <fieldset data-of="font"><legend>Cursive font</legend><button type="button" data-pick="classic">Original</button><button type="button" data-pick="babylonica">Babylonica</button><button type="button" data-pick="allura">Allura</button><button type="button" data-pick="signature">Signature</button></fieldset>
+  <fieldset data-of="text"><legend>Normal font</legend><button type="button" data-pick="cormorant">Cormorant Garamond</button><button type="button" data-pick="lora">Lora</button><button type="button" data-pick="vintage">Modern vintage</button></fieldset>
   <fieldset data-of="open"><legend>Opening</legend><button type="button" data-pick="envelope">Envelope</button><button type="button" data-pick="curtains">Curtains</button></fieldset>
   <button id="shut" type="button">Close</button>
 </div>
@@ -335,14 +344,15 @@ const within = (ms, job) => Promise.race([job, new Promise(r => setTimeout(r, ms
 const file = (p, c) => `assets/${c.look}/${p.dataset.word ? c.font + '/' + p.dataset.word : p.dataset.art}.webp`;
 const load = src => { const p = new Image(); p.src = src; return p.decode().catch(() => {}).then(() => p); };
 const parts = c => [...document.querySelectorAll('[data-art],[data-word]')].filter(p => !p.closest(c.open === 'curtains' ? '.env,.line.above' : '#drapes'));      // the opening that isn't showing can wait
-const bring = c => Promise.all([...parts(c).map(p => load(file(p, c))), ...(c.open === 'curtains' ? [load(`assets/${c.look}/pelmet.webp`), load(`assets/${c.look}/drape.webp`).then(p => { SILK[c.look] = p; })] : [])]);
-const want = { open: now.open, look: now.look, font: now.font };      // quick taps add up, even while pictures are still arriving
+const face = c => within(3000, Promise.all([document.fonts.load(`17px ${c.text}`), document.fonts.load(`italic 17px ${c.text}`)]).catch(() => {}));
+const bring = c => Promise.all([face(c), ...parts(c).map(p => load(file(p, c))), ...(c.open === 'curtains' ? [load(`assets/${c.look}/pelmet.webp`), load(`assets/${c.look}/drape.webp`).then(p => { SILK[c.look] = p; })] : [])]);
+const want = { open: now.open, look: now.look, font: now.font, text: now.text };      // quick taps add up, even while pictures are still arriving
 let latest = 0;
 async function choose(change) {
   if (state === 'opening') return; if (change.open && change.open !== now.open && state === 'open') { seal(); sheet(false); }      // a new opening starts closed, ready to try
   const turn = ++latest, first = state === 'loading', c = { ...Object.assign(want, change) }; await within(15000, bring(c)); if (turn !== latest || state === 'opening') return;
   const show = () => {
-    Object.assign(now, { open: c.open, look: c.look, font: c.font }); for (const p of parts(c)) if (p.getAttribute('src') !== file(p, c)) p.src = file(p, c);
+    Object.assign(now, { open: c.open, look: c.look, font: c.font, text: c.text }); for (const p of parts(c)) if (p.getAttribute('src') !== file(p, c)) p.src = file(p, c);
     if (curtains()) { if (state !== 'open') { parted = 0; shutAt = performance.now(); } hang(); }
     for (const b of document.querySelectorAll('[data-pick]')) b.setAttribute('aria-pressed', c[b.parentNode.dataset.of] === b.dataset.pick);
     document.querySelector('[name=theme-color]').content = { blush: ['#fdeceb', '#963252'], ice: ['#dfeaf7', '#36568f'], gold: ['#e3d3bf', '#705f3e'] }[c.look][+curtains()]; $('again').ariaLabel = $('again').title = curtains() ? 'Close the curtains again' : 'Seal the envelope again';
@@ -353,9 +363,9 @@ const sheet = (on, back) => { $('sheet').hidden = !on; $('opts').setAttribute('a
 $('opts').hidden = !EVENT.choice;
 $('opts').addEventListener('click', () => sheet($('sheet').hidden)); $('shut').addEventListener('click', () => sheet(false, true));
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) sheet(false, true); });
-$('sheet').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; const k = b.parentNode.dataset.of, c = { ...want, [k]: b.dataset.pick }; for (const x of b.parentNode.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); $('sheet').classList.add('wait'); choose({ [k]: b.dataset.pick }).finally(() => $('sheet').classList.remove('wait')); try { history.replaceState(null, '', `#${c.open}-${c.look}-${c.font}`); } catch {} });      // the link now carries the choices
+$('sheet').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; const k = b.parentNode.dataset.of, c = { ...want, [k]: b.dataset.pick }; for (const x of b.parentNode.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); $('sheet').classList.add('wait'); choose({ [k]: b.dataset.pick }).finally(() => $('sheet').classList.remove('wait')); try { history.replaceState(null, '', `#${c.open}-${c.look}-${c.font}-${c.text}`); } catch {} });      // the link now carries the choices
 addEventListener('hashchange', () => { const c = asked(); if (Object.keys(c).some(k => c[k] !== want[k])) choose(c); });
-Promise.all([choose({}), within(3000, document.fonts.load('17px Tiro', 'a').catch(() => {}))]).then(() => {
+choose({}).then(() => {
   requestAnimationFrame(loop); shutAt = performance.now(); hero.classList.add('ready', 'sealed-up'); $('hint').textContent = 'Tap the envelope to open'; if (state === 'loading') state = 'sealed';
 });
 }
