@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-open="envelope">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Utkarsh &amp; Sakshi's engagement</title>
-<meta name="claude:search" content="An animated engagement invitation for Utkarsh Punia and Sakshi Nain, 16 January 2027 in Hisar. An embroidered blush envelope with a lotus clasp: tap it, the flap lifts and the card slides out. Also known as a digital engagement card, sagai invite or e-invite.">
+<meta name="claude:search" content="An animated engagement invitation for Utkarsh Punia and Sakshi Nain, 16 January 2027 in Hisar. An embroidered blush envelope with a lotus clasp: tap it, the flap lifts and the card slides out. A second opening swaps the envelope for embroidered silk curtains that sweep apart. Also known as a digital engagement card, sagai invite or e-invite.">
 <meta name="description" content="Together with their families, Utkarsh Punia and Sakshi Nain invite you to their engagement on Saturday, 16 January 2027, at Hotel Lazeez, Hisar.">
 <meta property="og:title" content="Utkarsh &amp; Sakshi are getting engaged">
-<meta property="og:description" content="Utkarsh Punia and Sakshi Nain, Saturday, 16 January 2027, Hotel Lazeez, Hisar. Tap the envelope to open your invitation.">
+<meta property="og:description" content="Utkarsh Punia and Sakshi Nain, Saturday, 16 January 2027, Hotel Lazeez, Hisar. Tap to open your invitation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karthikeya-eb.github.io/wedding-invite-utkarsh/">
 <meta property="og:image" content="https://karthikeya-eb.github.io/wedding-invite-utkarsh/share.jpg">
@@ -16,6 +16,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#fdeceb">
+<script>
+/* How the invitation opens is set on <html data-open>: envelope or curtains. A link ending in #envelope or #curtains shows that one. */
+{ const h = location.hash.slice(1); if (/^(envelope|curtains)$/.test(h)) document.documentElement.dataset.open = h; }
+</script>
 <style>
 @font-face{font-family:Tiro;src:url(assets/tiro.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Tiro;font-style:italic;src:url(assets/tiro-italic.woff2) format("woff2");font-display:swap}
@@ -41,7 +45,7 @@ a{color:var(--title)}
 .hero{position:relative;height:100svh;display:grid;place-items:center;overflow:clip;background:var(--cloth) var(--tile) 50% 50%/130px;--tile:url(assets/tile.webp)}
 .sealed .hero{cursor:pointer}
 .card{position:relative;z-index:2;width:var(--bw);height:var(--bh);background:var(--paper);text-align:center;box-shadow:0 14px 44px rgba(var(--cast),.22);transform-origin:50% 0}
-.sealed .card{visibility:hidden}.sealed .opening .card{visibility:visible;will-change:transform,clip-path}
+[data-open=envelope] .sealed .card{visibility:hidden}.sealed .opening .card{visibility:visible;will-change:transform,clip-path}
 .card>.lace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .words{position:absolute;inset:11.5% 8% 9%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ganesh{width:calc(var(--u)*23);height:auto}
@@ -74,6 +78,31 @@ a{color:var(--title)}
 .line.above::before{content:"";position:absolute;z-index:-1;inset:-34% calc(50% - var(--ew)*.56);background:radial-gradient(closest-side,var(--cloth) 70%,rgba(253,236,235,0))}      /* a quiet patch of cloth behind the names */
 .line.below{top:calc(50% + var(--ew)*.44 + max(20px,var(--ew)*.075));font-size:1.2rem;line-height:1.35;color:var(--title)}
 .done .env{visibility:hidden}
+.hero:not(.ready) .line.below{opacity:1;animation:late .5s 1s backwards}      /* only a slow connection ever sees "One moment" */
+@keyframes late{from{opacity:0}}
+
+/* ---------- the other opening: curtains ---------- */
+#cloth,#drapes{display:none}
+[data-open=curtains] .env,[data-open=curtains] .line.above,[data-open=curtains] .ready .line.below{display:none}
+[data-open=curtains] #cloth,[data-open=curtains] #drapes{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+[data-open=curtains] .ready #cloth,[data-open=curtains] .ready #drapes{opacity:1}
+[data-open=curtains] .sealed .hero:not(.opening) .card{visibility:hidden}[data-open=curtains] .sealed .hero.ready:not(.opening) .card{visibility:visible;transition:visibility 0s .7s}      /* never a glimpse of the card before the curtains hang */
+#cloth{z-index:5;pointer-events:none}
+#drapes{z-index:6;padding:0;border:0;background:none;font:inherit;color:var(--title);cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;--p:min(.1vw,.062svh);--c:min(31vw,22svh,170px)}      /* --p: one stitch-unit of the pelmet */
+#drapes:focus-visible{outline-offset:-8px}
+#pelmet{display:block}.pelmet{position:absolute;inset:0 0 auto;height:calc(var(--p)*350);background:url(assets/pelmet.webp) 50% 0/calc(var(--p)*500) auto repeat-x}
+.pelmet img{position:absolute;left:50%;top:calc(var(--p)*42);width:calc(var(--p)*640);height:auto;max-width:none;translate:-50% 0}
+.clasp{position:absolute;left:50%;top:50%;width:var(--c);height:auto;margin:calc(var(--c)*-.5) 0 0 calc(var(--c)*-.5)}
+.pull{position:absolute;left:50%;top:calc(50% + var(--c)*.5 + 10px);translate:-50% 0;width:max-content;padding:11px 24px;border-radius:999px;background:var(--paper);outline:1.5px dashed var(--dash);outline-offset:-5px;box-shadow:0 3px 12px rgba(var(--cast),.5);font-size:1.12rem;line-height:1.3;transition:opacity .25s}
+.opening .pull{opacity:0}
+[data-open=curtains] .done #drapes{visibility:hidden}
+
+/* ---------- trying both openings ---------- */
+#which{position:fixed;left:50%;bottom:14px;z-index:31;translate:-50% 0;display:flex;padding:4px;border-radius:999px;background:var(--paper);box-shadow:0 2px 14px rgba(var(--cast),.5);transition:opacity .3s,visibility .3s}
+#which button{min-height:44px;min-width:104px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--title);font:16px/1 Tiro,Georgia,serif;cursor:pointer}
+#which [aria-pressed=true]{background:var(--title);color:#fff}
+body:not(.sealed) #which,.busy #which{opacity:0;visibility:hidden}
+@media(max-height:480px){#which{left:auto;right:12px;bottom:10px;translate:none}}
 
 /* ---------- the sections below ---------- */
 section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justify-items:center;text-align:center;gap:18px}
@@ -115,7 +144,7 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
 <main>
   <div class="hero" id="hero">
     <div class="line above"><img src="assets/names/title.webp" width="1045" height="184" alt="Utkarsh and Sakshi"></div>
-    <div class="env behind" id="behind"><img src="assets/env-lining.webp" width="1080" height="864" alt=""><img class="inside" id="inside" src="assets/env-inside.webp" width="1080" height="726" alt=""></div>
+    <div class="env behind" id="behind"><img data-src="assets/env-lining.webp" width="1080" height="864" alt=""><img class="inside" id="inside" data-src="assets/env-inside.webp" width="1080" height="726" alt=""></div>
     <div class="card" id="card">
       <img class="lace" src="assets/frame.webp" alt="">
       <div class="words">
@@ -131,8 +160,10 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
         <p class="when up" style="--d:2.45s">Saturday, 16 January 2027<br><span id="place">Hisar, Haryana</span></p>
       </div>
     </div>
-    <button class="env front" id="front" type="button" aria-label="Open the invitation"><img src="assets/env-pocket.webp" width="1080" height="864" alt=""><img class="flap" id="flap" src="assets/env-flap.webp" width="1080" height="726" alt=""></button>
+    <button class="env front" id="front" type="button" aria-label="Open the invitation"><img data-src="assets/env-pocket.webp" width="1080" height="864" alt=""><img class="flap" id="flap" data-src="assets/env-flap.webp" width="1080" height="726" alt=""></button>
     <p class="line below" id="hint">One moment</p>
+    <canvas id="cloth" aria-hidden="true"></canvas>
+    <button id="drapes" type="button" aria-label="Open the invitation"><span class="pelmet" id="pelmet"><img data-src="assets/names/signoff.webp" width="1044" height="184" alt=""></span><img class="clasp" id="clasp" data-src="assets/clasp.webp" width="263" height="263" alt=""><span class="pull">Tap to open the curtains</span></button>
   </div>
 
   <div id="rest" inert>
@@ -171,6 +202,7 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
 </main>
 
 <canvas id="petals" aria-hidden="true"></canvas>
+<div id="which" role="group" aria-label="How the invitation opens" hidden><button type="button" data-pick="envelope">Envelope</button><button type="button" data-pick="curtains">Curtains</button></div>
 
 <script>
 /* ===== Fill these in when they're decided. The page updates itself. ===== */
@@ -182,10 +214,11 @@ const EVENT = {
   address: 'Rajgarh Road, Hisar, Haryana',
   map: 'https://maps.app.goo.gl/qaVtdjeYbL8B1R1CA',   // Google Maps link to the venue
   whatsapp: '',    // RSVP number with country code, e.g. '919800000000'
+  choice: true     // shows the Envelope / Curtains switch; set to false once one is chosen (and put it on <html data-open>)
 };
 {
 const $ = id => document.getElementById(id), body = document.body;
-const hero = $('hero'), card = $('card'), front = $('front'), behind = $('behind'), flap = $('flap'), inside = $('inside');
+const hero = $('hero'), card = $('card'), front = $('front'), behind = $('behind'), flap = $('flap'), inside = $('inside'), root = document.documentElement, drapes = $('drapes'), which = $('which');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms)), rand = (a, b) => a + Math.random() * (b - a);
 let state = 'loading';
@@ -233,7 +266,53 @@ function drawPetals(t) {
     const c = Math.cos(p.f); px.save(); px.translate(p.x, p.y); px.rotate(p.r); px.scale(Math.sign(c || 1) * Math.max(.18, Math.abs(c)), 1); px.drawImage(p.img, -p.s / 2, -p.s / 2, p.s, p.s); px.restore(); return true;
   });
 }
-function loop(t) { if (P.length) { drawPetals(t); pc.style.opacity = Math.max(0, 1 - scrollY / (VH * .45)); } last = t; requestAnimationFrame(loop); }   // clear of the text below
+function loop(t) { stir(t); if (P.length) { drawPetals(t); pc.style.opacity = Math.max(0, 1 - scrollY / (VH * .45)); } last = t; requestAnimationFrame(loop); }   // clear of the text below
+
+/* ---------- the curtains: one embroidered drape, bent row by row so it moves like cloth ---------- */
+const cloth = $('cloth'), cx = cloth.getContext('2d'), silk = new Image(), bolt = document.createElement('canvas'), dusk = document.createElement('canvas');
+{ dusk.width = 64; dusk.height = 1; const g = dusk.getContext('2d'), f = g.createLinearGradient(0, 0, 64, 0); f.addColorStop(0, 'rgba(84,22,46,.42)'); f.addColorStop(1, 'rgba(84,22,46,0)'); g.fillStyle = f; g.fillRect(0, 0, 64, 1); }
+let CW = 0, CH = 0, CR = 1, BW = 0, LEAD = 0, LACE = 0, parted = 0;   // parted: 0 drawn shut, 1 fully open
+const LONG = 1800, WIDE = 724, clamp = x => Math.min(1, Math.max(0, x)), glide = k => k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
+function hang() {   // cut a half-width of curtain to this screen
+  if (!silk.naturalWidth) return;
+  CR = Math.min(2, devicePixelRatio || 1); CW = hero.clientWidth; CH = hero.clientHeight; cloth.width = Math.round(CW * CR); cloth.height = Math.round(CH * CR);
+  const u = Math.max(CH / LONG, Math.min(CW / 2 / WIDE, CH / LONG * 1.6)), tw = WIDE * u, th = LONG * u, top = CH - th, plain = .58;      // wide screens get broader folds; the hem always shows
+  LACE = 24 * u; LEAD = tw * .36; BW = CW / 2 + LACE; bolt.width = Math.ceil(BW * CR); bolt.height = cloth.height;
+  const g = bolt.getContext('2d'); g.scale(CR, CR); g.drawImage(silk, BW - tw, top, tw, th);
+  for (let x = BW - tw, flip = true; x > 0; x -= tw * plain, flip = !flip) {   // more folds, mirrored so they run on
+    const w = tw * plain; g.save(); if (flip) { g.translate(x, 0); g.scale(-1, 1); } else g.translate(x - w, 0); g.drawImage(silk, 0, 0, silk.naturalWidth * plain, silk.naturalHeight, 0, top, w + .6, th); g.restore();
+  }
+  if (top < -1) { const d = $('pelmet').offsetHeight, f = g.createLinearGradient(0, d * .55, 0, d * 1.5); f.addColorStop(0, 'rgba(84,22,46,.34)'); f.addColorStop(1, 'rgba(84,22,46,0)'); g.globalCompositeOperation = 'source-atop'; g.fillStyle = f; g.fillRect(0, 0, BW, d * 1.5); }
+  drape(parted, 0, 0);
+}
+function drape(t, breeze, sway) {
+  if (!BW) return; const stay = CW > card.offsetWidth * 1.7, room = (CW - card.offsetWidth) / 2;
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cloth.width, cloth.height); if (t >= 1 && !stay) return;
+  const at = v => {   // where the leading edge is, and how wide the cloth hangs, at height v (0 top, 1 hem)
+    const lag = (v < .5 ? .1 : .2) * ((v - .5) / .5) ** 2, k = glide(clamp((t - lag) / .8)), end = stay ? room * (.74 + .1 * v * v) : -LACE - 34;      // wide screens: the drapes stay at the sides, framing the card
+    return { x: BW + (end - BW) * k - breeze * clamp((v - .5) / .5) ** 2 + sway * Math.sin(v * 6 - t * 11) * Math.sin(Math.PI * t) * CH * .014, w: BW * (1 - .4 * k), k };
+  };
+  const H = cloth.height, step = Math.round(12 * CR), n = Math.max(2, Math.round((BW - LEAD) / 90)), FW = BW - LEAD;      // whole-pixel rows, so no seams
+  for (const side of [1, -1]) for (let y = 0, a = at(0), b; y < H; y += step, a = b) {
+    const h = Math.min(step, H - y); b = at((y + h) / H); const la = LEAD * (1 - .22 * a.k), lb = LEAD * (1 - .22 * b.k);
+    const strip = (xa, xb, w, draw) => { const c = (xb - xa) * CR / h, m = (xa + xb) / 2 * CR; cx.setTransform(side, 0, side * c, 1, side > 0 ? m - c * (y + h / 2) : cloth.width - m + c * (y + h / 2), 0); draw(w * CR); };
+    strip(a.x, b.x, LACE + 30, w => cx.drawImage(dusk, 0, 0, 64, 1, -LACE * CR, y, w, h));
+    const xs = f => [a.x - la - (a.w - la) * f, b.x - lb - (b.w - lb) * f];
+    for (let i = n - 1; i >= 0; i--) { const [ra, rb] = xs(i / n), [ea, eb] = xs((i + 1) / n), w = (ra - ea + rb - eb) / 2, sw = FW / n * CR; strip(ra, rb, w, w => cx.drawImage(bolt, FW * CR - sw * (i + 1), y, sw, h, -w - (i === n - 1 ? 12 * CR : .5), y, w + (i === n - 1 ? 12 * CR : .5) + .5, h)); }
+    strip(a.x, b.x, (la + lb) / 2, w => cx.drawImage(bolt, FW * CR, y, LEAD * CR, h, -w - .5, y, w + .5, h));
+  }
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'source-atop'; cx.fillStyle = `rgba(110,30,60,${.14 * glide(t)})`; cx.fillRect(0, 0, cloth.width, cloth.height); cx.globalCompositeOperation = 'source-over';   // gathered cloth is deeper
+}
+const curtains = () => root.dataset.open === 'curtains';
+let shutAt = 0, stirred = false;
+function stir(t) {   // a breath of air now and then: the hem parts a little, so it's clear they open
+  if (calm || !curtains() || state !== 'sealed') return;
+  const s = (t - shutAt - 1600) % 5200, b = t > shutAt + 1600 && s < 1900 ? Math.sin(Math.PI * s / 1900) ** 2 * Math.min(30, CW * .07) : 0;
+  if (b || stirred) drape(0, b, 0); stirred = b > 0;
+}
+function part(ms) {
+  return new Promise(done => { const t0 = performance.now(); const step = now => { parted = clamp((now - t0) / ms); drape(parted, 0, 1); if (parted < 1) requestAnimationFrame(step); else done(); }; requestAnimationFrame(step); });
+}
 
 /* ---------- opening and sealing ---------- */
 const turned = d => `perspective(${front.offsetWidth * 3.4}px) rotateX(${d}deg)`;
@@ -250,34 +329,58 @@ function journey() {   // where the card and the envelope are at each moment, wo
   }
   return { cards, envs };
 }
+async function openEnvelope(lifted) {
+  const { cards, envs } = journey(), T = 2300, on = { duration: T, delay: 620, fill: 'both' };
+  const out = card.animate(cards, on); front.animate(envs, on); behind.animate(envs, on);
+  await flap.animate([{ transform: lifted === 'none' ? turned(0) : lifted }, { transform: turned(90) }], { duration: 440, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' }).finished;
+  flap.style.visibility = 'hidden'; inside.style.visibility = 'visible';
+  inside.animate([{ transform: turned(-90), filter: 'brightness(.7)' }, { transform: turned(0), filter: 'none' }], { duration: 560, easing: 'cubic-bezier(.15,.6,.3,1)', fill: 'backwards' });
+  const b = front.getBoundingClientRect(); for (let i = 0; i < 46; i++) petal(b.left + b.width * rand(.3, .7), b.top + b.height * rand(.1, .4), rand(-10, 10), rand(-13, -3), rand(2, 3.4));
+  await wait(T * .62); body.classList.add('shown'); for (let i = 0; i < 30; i++) petal(edgeX(), rand(-VH * .7, -20), 0, 1.5, rand(1.4, 2.4));
+  await out.finished;
+}
+async function openCurtains() {
+  $('clasp').animate([{ transform: 'none' }, { transform: 'scale(1.12) rotate(-14deg)', offset: .3 }, { transform: `translateY(${hero.offsetHeight * .62}px) rotate(150deg)`, easing: 'ease-in' }], { duration: 1000, fill: 'forwards' });      // the clasp comes undone and drops
+  card.animate([{ transform: 'scale(.94)' }, { transform: 'none' }], { duration: 2500, delay: 300, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'backwards' });
+  await wait(300); const done = part(2500);
+  $('pelmet').animate([{ transform: 'none' }, { transform: 'translateY(-105%)' }], { duration: 1150, delay: 950, easing: 'cubic-bezier(.6,0,.4,1)', fill: 'forwards' });
+  await wait(420); const top = $('pelmet').offsetHeight * .8; for (let i = 0; i < 44; i++) { const s = i % 2 ? 1 : -1; petal(VW / 2 + s * rand(.08, .42) * Math.min(VW, 900), top + rand(-60, 30), s * rand(.3, 1) * Math.min(8, VW / 130), rand(-3, 1), rand(1.8, 3.2)); }      // shaken out to both sides
+  await wait(930); body.classList.add('shown'); for (let i = 0; i < 26; i++) petal(edgeX(), rand(-VH * .7, -20), 0, 1.5, rand(1.4, 2.4));
+  await done;
+}
 async function open() {
   if (state !== 'sealed') return; state = 'opening';
-  const lifted = calm ? '' : getComputedStyle(flap).transform; hero.classList.add('opening'); hero.classList.remove('sealed-up'); front.disabled = true;
-  if (!calm) {
-    const { cards, envs } = journey(), T = 2300, on = { duration: T, delay: 620, fill: 'both' };
-    const out = card.animate(cards, on); front.animate(envs, on); behind.animate(envs, on);
-    await flap.animate([{ transform: lifted === 'none' ? turned(0) : lifted }, { transform: turned(90) }], { duration: 440, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' }).finished;
-    flap.style.visibility = 'hidden'; inside.style.visibility = 'visible';
-    inside.animate([{ transform: turned(-90), filter: 'brightness(.7)' }, { transform: turned(0), filter: 'none' }], { duration: 560, easing: 'cubic-bezier(.15,.6,.3,1)', fill: 'backwards' });
-    const b = front.getBoundingClientRect(); for (let i = 0; i < 46; i++) petal(b.left + b.width * rand(.3, .7), b.top + b.height * rand(.1, .4), rand(-10, 10), rand(-13, -3), rand(2, 3.4));
-    await wait(T * .62); body.classList.add('shown'); for (let i = 0; i < 30; i++) petal(edgeX(), rand(-VH * .7, -20), 0, 1.5, rand(1.4, 2.4));
-    await out.finished;
-  }
-  body.classList.add('shown'); body.classList.remove('sealed'); hero.classList.add('done'); hero.classList.remove('opening'); $('rest').inert = false; state = 'open';
+  const lifted = calm ? '' : getComputedStyle(flap).transform; hero.classList.add('opening'); hero.classList.remove('sealed-up'); body.classList.add('busy'); front.disabled = drapes.disabled = true;
+  if (calm) parted = 1; else await (curtains() ? openCurtains() : openEnvelope(lifted));
+  body.classList.add('shown'); body.classList.remove('sealed'); hero.classList.add('done'); hero.classList.remove('opening'); $('rest').inert = false; state = 'open'; if (curtains()) drape(1, 0, 0);
   inside.style.visibility = ''; [card, front, behind].forEach(x => x.getAnimations().forEach(a => a.cancel()));
   if (!calm) for (let i = 0; i < 8; i++) petal(edgeX(), rand(-VH, -20), 0, 1, 1.1, true);
 }
 function seal() {
-  scrollTo(0, 0); P = []; px.clearRect(0, 0, VW, VH); flap.getAnimations().forEach(a => a.cancel()); flap.style.visibility = inside.style.visibility = '';
-  body.classList.add('sealed'); body.classList.remove('shown'); hero.classList.remove('done', 'opening'); hero.classList.add('sealed-up'); $('rest').inert = true; front.disabled = false; state = 'sealed'; front.focus({ preventScroll: true });
+  scrollTo(0, 0); P = []; px.clearRect(0, 0, VW, VH); [flap, $('clasp'), $('pelmet')].forEach(x => x.getAnimations().forEach(a => a.cancel())); flap.style.visibility = inside.style.visibility = ''; parted = 0; shutAt = performance.now(); drape(0, 0, 0);
+  body.classList.add('sealed'); body.classList.remove('shown', 'busy'); hero.classList.remove('done', 'opening'); hero.classList.add('sealed-up'); $('rest').inert = true; front.disabled = drapes.disabled = false; state = 'sealed'; (curtains() ? drapes : front).focus({ preventScroll: true });
 }
-hero.addEventListener('click', open); $('again').addEventListener('click', seal); addEventListener('resize', size); size();
+hero.addEventListener('click', open); $('again').addEventListener('click', seal); addEventListener('resize', () => { size(); if (curtains() && (hero.clientWidth !== CW || hero.clientHeight !== CH)) hang(); }); size();
 
-/* ---------- ready once the envelope, the card and the typeface have arrived ---------- */
-const within = (ms, job) => Promise.race([job, new Promise(r => setTimeout(r, ms))]);   // a slow file never locks the envelope
-const pictures = [...hero.querySelectorAll('img')].map(p => p.decode().catch(() => {}));
-within(15000, Promise.all([...pictures, within(3000, document.fonts.load('17px Tiro', 'aश्री').catch(() => {}))])).then(() => {
-  requestAnimationFrame(loop); hero.classList.add('ready', 'sealed-up'); $('hint').textContent = 'Tap the envelope to open'; if (state === 'loading') state = 'sealed';
+/* ---------- ready once the chosen opening, the card and the typeface have arrived ---------- */
+const within = (ms, job) => Promise.race([job, new Promise(r => setTimeout(r, ms))]);   // a slow file never locks the invitation
+const fetched = p => { if (p.dataset.src) { p.src = p.dataset.src; delete p.dataset.src; } return p.decode().catch(() => {}); };
+const bring = n => Promise.all([...hero.querySelectorAll(n === 'curtains' ? '#drapes img' : '.env img')].map(fetched).concat(n === 'curtains' ? [silk.src ? silk.decode().catch(() => {}) : (silk.src = 'assets/drape.webp', silk.decode().catch(() => {})), fetchPelmet()] : []));
+const fetchPelmet = () => { const p = new Image(); p.src = 'assets/pelmet.webp'; return p.decode().catch(() => {}); };
+let latest = 0;
+async function choose(n) {
+  const turn = ++latest, first = state === 'loading'; await within(15000, bring(n)); if (turn !== latest || !(first || state === 'sealed')) return;
+  const change = () => { root.dataset.open = n; if (n === 'curtains') { parted = 0; shutAt = performance.now(); hang(); } for (const b of which.children) b.setAttribute('aria-pressed', b.dataset.pick === n);
+    document.querySelector('[name=theme-color]').content = n === 'curtains' ? '#963252' : '#fdeceb'; $('again').textContent = n === 'curtains' ? 'Close the curtains again' : 'Seal the envelope again'; };
+  if (!first && !calm && document.startViewTransition) await document.startViewTransition(change).updateCallbackDone.catch(() => {}); else change();
+}
+which.hidden = !EVENT.choice;
+which.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; choose(b.dataset.pick); try { history.replaceState(null, '', '#' + b.dataset.pick); } catch {} });   // the link now carries the choice
+addEventListener('hashchange', () => { const n = location.hash.slice(1); if (/^(envelope|curtains)$/.test(n) && n !== root.dataset.open) choose(n); });
+const still = [...card.querySelectorAll('img'), hero.querySelector('.line.above img')].map(p => p.decode().catch(() => {}));
+Promise.all([choose(root.dataset.open), within(15000, Promise.all(still)), within(3000, document.fonts.load('17px Tiro', 'aश्री').catch(() => {}))]).then(() => {
+  requestAnimationFrame(loop); shutAt = performance.now(); hero.classList.add('ready', 'sealed-up'); $('hint').textContent = 'Tap the envelope to open'; if (state === 'loading') state = 'sealed';
+  if (EVENT.choice) setTimeout(() => bring(curtains() ? 'envelope' : 'curtains'), 600);      // so switching is instant
 });
 }
 </script>
