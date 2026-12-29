@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-look="ice">
+<html lang="en" data-type="script">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Utkarsh &amp; Sakshi's engagement</title>
-<meta name="claude:search" content="An animated engagement invitation for Utkarsh and Sakshi, 16 January 2027 in Hisar. An embroidered lace envelope held shut by a diamond ring: tap the ring and it opens into the invitation. It comes in five colour looks: ice blue, lavender, blush, midnight and maroon. Also known as a digital engagement card, sagai invite or e-invite.">
+<meta name="claude:search" content="An animated engagement invitation for Utkarsh and Sakshi, 16 January 2027 in Hisar. An embroidered blush envelope with a lotus clasp: tap it, the flap lifts and the card slides out. It has five lettering styles to choose from: script, handwritten, storybook, modern and Hindi. Also known as a digital engagement card, sagai invite or e-invite.">
 <meta name="description" content="Together with their families, Utkarsh and Sakshi invite you to their engagement on Saturday, 16 January 2027, in Hisar.">
 <meta property="og:title" content="Utkarsh &amp; Sakshi are getting engaged">
-<meta property="og:description" content="Saturday, 16 January 2027, Hisar. Tap the ring to open your invitation.">
+<meta property="og:description" content="Saturday, 16 January 2027, Hisar. Tap the envelope to open your invitation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karthikeya-eb.github.io/wedding-invite-utkarsh/">
 <meta property="og:image" content="https://karthikeya-eb.github.io/wedding-invite-utkarsh/share.jpg">
@@ -15,157 +15,163 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#c6d8ed">
+<meta name="theme-color" content="#fdeceb">
 <script>
-/* The look is set on <html data-look>. A link ending in #lavender, #blush, #midnight or #maroon shows that one; #choose opens the swatches. */
-{ const h = location.hash.slice(1), root = document.documentElement; if (/^(ice|lavender|blush|midnight|maroon)$/.test(h)) root.dataset.look = h; }
+/* The lettering is set on <html data-type>. A link ending in #script, #handwritten, #storybook, #modern or #hindi shows that one; #choose opens the choices. */
+{ const h = location.hash.slice(1); if (/^(script|handwritten|storybook|modern|hindi)$/.test(h)) document.documentElement.dataset.type = h; }
 </script>
 <style>
 @font-face{font-family:Tiro;src:url(assets/tiro.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Tiro;font-style:italic;src:url(assets/tiro-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Laila;src:url(assets/laila.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Martel;src:url(assets/martel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mukta;src:url(assets/mukta.woff2) format("woff2");font-display:swap}
 :root{
   color-scheme:light;
-  --paper:#f7fafe; --band:#c9daee; --dash:#a9c1df; --title:#2f4f86; --ink:#2a4270; --soft:#4d658f; --cast:47,79,134;
-  --end:#2f4f86; --end-ink:#eaf1fb; --tag:#fdfeff; --tag2:#e9f1fa; --btn:#f7fafe; --btn-ink:#2f4f86;
-  --tile:url(assets/tile.webp); --strip:url(assets/strip.webp);
-  /* the envelope and the first card share one box, so the flaps open straight onto the card */
-  --h:100svh; --w:100vw;
-  --bw:min(var(--w),calc(var(--h)*.6)); --bh:min(var(--h),calc(var(--w)/.49)); --u:min(calc(var(--bw)/100),calc(var(--bh)/182));
+  --paper:#fffaf8; --cloth:#fdeceb; --band:#f6dbde; --dash:#dfa9b3; --title:#923050; --ink:#6f2a41; --soft:#8a5263; --wine:#7f2946; --cast:150,74,96;
+  --h:100svh;
+  --bw:min(100vw,calc(var(--h)*.6)); --bh:min(var(--h),calc(100vw/.49)); --u:min(calc(var(--bw)/100),calc(var(--bh)/182));
+  --ew:min(92vw,calc(var(--bw)*1.1),calc(var(--h)*.72));      /* the envelope, 1000 x 800 */
+  /* the lettering: text face and its optical size, then the embroidered names (widths in card units) */
+  --face:Tiro,"Tiro Devanagari Hindi"; --fs:1; --slant:italic; --track:0;
+  --ut:60; --sa:55; --am:15; --utx:-3; --sax:3; --g0:2.5; --g1:-1; --g2:-3.5; --g3:3; --hi:62%; --so:560px; --ti:.84;
 }
 @media(min-width:640px){:root{--h:95svh}}
-[data-look=lavender]{--paper:#fbf9fe; --band:#d9d0ef; --dash:#b7a8dc; --title:#58428c; --ink:#46366f; --soft:#6a5a92; --cast:92,74,150;
-  --end:#4e3b7c; --end-ink:#f1ecfb; --tag:#fff; --tag2:#f0ebfa; --btn:#fbf9fe; --btn-ink:#58428c; --tile:url(assets/lavender/tile.webp); --strip:url(assets/lavender/strip.webp)}
-[data-look=blush]{--paper:#fffaf8; --band:#f6dbde; --dash:#dfa9b3; --title:#923050; --ink:#6f2a41; --soft:#8a5263; --cast:150,74,96;
-  --end:#7f2946; --end-ink:#fdeef0; --tag:#fffdfc; --tag2:#fbecec; --btn:#fffaf8; --btn-ink:#923050; --tile:url(assets/blush/tile.webp); --strip:url(assets/blush/strip.webp)}
-[data-look=midnight]{color-scheme:dark; --paper:#101b3a; --band:#1c2b58; --dash:#6f86bf; --title:#d8e2f4; --ink:#e4ebf8; --soft:#aebddd; --cast:2,6,22;
-  --end:#0a1229; --end-ink:#e4ebf8; --tag:#24366c; --tag2:#182650; --btn:#dbe4f5; --btn-ink:#1b2a57; --tile:url(assets/midnight/tile.webp); --strip:url(assets/midnight/strip.webp)}
-[data-look=maroon]{color-scheme:dark; --paper:#4d0d21; --band:#69142e; --dash:#c49a5c; --title:#f0d08e; --ink:#fbeed8; --soft:#e6c9a2; --cast:24,2,8;
-  --end:#33070f; --end-ink:#fbeed8; --tag:#7c1a38; --tag2:#5c1029; --btn:#f0d49c; --btn-ink:#5a1026; --tile:url(assets/maroon/tile.webp); --strip:url(assets/maroon/strip.webp)}
+[data-type=handwritten]{--face:Laila; --fs:.9; --slant:normal; --ut:74; --sa:59; --am:10.5; --utx:-2; --sax:4; --g1:1; --g2:-1.5; --hi:66%; --so:600px; --ti:.9}
+[data-type=storybook]{--face:Martel; --fs:.87; --slant:normal; --ut:66; --sa:55.3; --am:12; --utx:0; --sax:0; --g0:4.5; --g1:3; --g2:3; --g3:5; --hi:56%; --so:540px; --ti:.84}
+[data-type=modern]{--face:Mukta; --fs:1; --slant:normal; --track:.01em; --ut:63; --sa:51.8; --am:9.5; --utx:0; --sax:0; --g0:4.5; --g1:3.5; --g2:3.5; --g3:5; --hi:48%; --so:500px; --ti:.8}
+[data-type=hindi]{--ut:47; --sa:43.4; --am:14; --utx:0; --sax:0; --g0:2; --g1:1.5; --g2:2; --g3:3.5; --hi:52%; --so:440px; --ti:.7}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--paper)}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Tiro,"Tiro Devanagari Hindi",Georgia,serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:calc(17px*var(--fs))/1.6 var(--face),Tiro,Georgia,serif;letter-spacing:var(--track);font-synthesis:none;overflow-x:clip;-webkit-text-size-adjust:100%}
 body.sealed{overflow:hidden;height:100svh}
 img{display:block;max-width:100%}
 p,h1,h2{margin:0;font-weight:400}
 a{color:var(--title)}
 :focus-visible{outline:2px solid var(--title);outline-offset:4px;border-radius:6px}
 
-/* ---------- first card ---------- */
-.hero{position:relative;height:100svh;display:grid;place-items:center;background:var(--band) var(--tile) 50% 50%/130px}
-.card{position:relative;width:var(--bw);height:var(--bh);background:var(--paper);text-align:center;box-shadow:0 14px 44px rgba(var(--cast),.22)}
+/* ---------- first screen: the card, and the envelope it comes in ---------- */
+.hero{position:relative;height:100svh;display:grid;place-items:center;overflow:clip;background:var(--cloth) var(--tile) 50% 50%/130px;--tile:url(assets/tile.webp)}
+.sealed .hero{cursor:pointer}
+.card{position:relative;z-index:2;width:var(--bw);height:var(--bh);background:var(--paper);text-align:center;box-shadow:0 14px 44px rgba(var(--cast),.22);transform-origin:50% 0}
+.sealed .card{visibility:hidden}.sealed .opening .card{visibility:visible;will-change:transform,clip-path}
 .card>.lace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.words{position:absolute;inset:11.5% 11% 9%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.words{position:absolute;inset:11.5% 8% 9%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .ganesh{width:calc(var(--u)*25);height:auto}
 .namah{font-size:calc(var(--u)*4.9);line-height:1.3;color:var(--title);margin-top:calc(var(--u)*1)}
-.with{font-style:italic;font-size:max(14px,calc(var(--u)*4.1));line-height:1.35;color:var(--soft);margin-top:calc(var(--u)*4)}
-.names{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:calc(var(--u)*1)}
-.names .a{width:calc(var(--u)*56);height:auto;transform:translateX(calc(var(--u)*-3))}
-.names .b{width:calc(var(--u)*52.5);height:auto;margin-bottom:calc(var(--u)*-3);transform:translateX(calc(var(--u)*3))}
-.slot{position:relative;width:calc(var(--u)*25);aspect-ratio:320/394;margin:calc(var(--u)*-5.5) 0 calc(var(--u)*-5)}
-.slot .amp{position:absolute;left:25%;top:36%;width:50%;height:auto}
-.slot canvas{position:absolute;inset:0;width:100%;height:100%}
-.engaged{font-size:max(17px,calc(var(--u)*5.4));line-height:1.25;color:var(--title);margin-top:calc(var(--u)*1)}
-.when{font-size:max(15px,calc(var(--u)*4.3));line-height:1.45;margin-top:calc(var(--u)*3)}
+.with{font-style:var(--slant);font-size:max(14px,calc(var(--u)*4.1*var(--fs)));line-height:1.35;color:var(--soft);margin-top:calc(var(--u)*4)}
+.names{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:calc(var(--u)*var(--g0))}
+.names img{height:auto;max-width:none}
+.names .a{width:calc(var(--u)*var(--ut));transform:translateX(calc(var(--u)*var(--utx)))}
+.names .amp{width:calc(var(--u)*var(--am));margin:calc(var(--u)*var(--g1)) 0 calc(var(--u)*var(--g2))}
+.names .b{width:calc(var(--u)*var(--sa));transform:translateX(calc(var(--u)*var(--sax)))}
+.en{display:none;font-size:max(14px,calc(var(--u)*4.4));line-height:1.3;color:var(--soft)}
+[data-type=hindi] .en{display:block}
+.engaged{font-size:max(17px,calc(var(--u)*5.4*var(--fs)));line-height:1.25;color:var(--title);margin-top:calc(var(--u)*var(--g3))}
+.when{font-size:max(15px,calc(var(--u)*4.3*var(--fs)));line-height:1.45;margin-top:calc(var(--u)*3)}
+
+@media(max-height:480px){.ganesh{width:calc(var(--u)*20)}.with,.en,.when{font-size:12px}.en{line-height:1.15}.engaged{font-size:14px;margin-top:4px}.with{margin-top:4px}.when{margin-top:4px;line-height:1.3}}      /* a phone turned sideways */
+
+.env{position:absolute;left:50%;top:calc(50% - var(--ew)*.36);width:var(--ew);height:calc(var(--ew)*.8);margin-left:calc(var(--ew)*-.5);padding:0;border:0;background:none;opacity:0;transition:opacity .7s;--deep:calc(var(--ew)*3.4)}
+.ready .env{opacity:1}
+.env img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
+.behind{z-index:1}.behind::before{content:"";position:absolute;inset:1%;border-radius:12px;box-shadow:0 5px 10px rgba(var(--cast),.32),0 26px 54px rgba(var(--cast),.46)}
+.env .inside{top:auto;bottom:100%;transform-origin:50% 100%;visibility:hidden}
+.front{z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit}
+.front:focus-visible{outline-offset:6px}
+.flap{transform-origin:50% 0}
+.ready.sealed-up .flap{animation:peek 5.2s 1.6s infinite}      /* the flap lifts a little: it opens */
+@keyframes peek{0%,68%,100%{transform:perspective(var(--deep)) rotateX(0)}80%{transform:perspective(var(--deep)) rotateX(17deg)}}
+.line{position:absolute;left:0;right:0;z-index:1;display:grid;justify-items:center;text-align:center;opacity:0;transition:opacity .7s;pointer-events:none}
+.ready .line{opacity:1}.opening .line,.done .line{opacity:0;transition-duration:.3s}
+.line.above{bottom:calc(50% + var(--ew)*.36 + max(18px,var(--ew)*.075))}
+.line.above img{width:calc(var(--ew)*var(--ti));height:auto}
+.line.above::before{content:"";position:absolute;z-index:-1;inset:-34% calc(50% - var(--ew)*.56);background:radial-gradient(closest-side,var(--cloth) 70%,rgba(253,236,235,0))}      /* a quiet patch of cloth behind the names */
+.line.below{top:calc(50% + var(--ew)*.44 + max(20px,var(--ew)*.075));font-size:calc(1.2rem*var(--fs));line-height:1.35;color:var(--title)}
+.done .env{visibility:hidden}
 
 /* ---------- the sections below ---------- */
 section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justify-items:center;text-align:center;gap:18px}
-.ribbon{position:relative;z-index:2;height:44px;margin:-22px 0;background:var(--strip) 50% 0/auto 100% repeat-x;pointer-events:none}
-.shlok{font-size:clamp(1.3rem,5.6vw,1.95rem);line-height:1.75;color:var(--title);max-width:24em}
+.ribbon{position:relative;z-index:4;height:44px;margin:-22px 0;background:url(assets/strip.webp) 50% 0/auto 100% repeat-x;pointer-events:none}
+.shlok{font-size:calc(var(--fs)*clamp(1.3rem,5.6vw,1.95rem));line-height:1.75;color:var(--title);max-width:24em;letter-spacing:0}
 .shlok span{display:block}
-.mean{font-style:italic;color:var(--soft);max-width:32ch;text-wrap:balance}
-.invite{font-size:clamp(1.1rem,4.4vw,1.3rem);line-height:1.65;max-width:27em;text-wrap:balance}
-.blue{background:radial-gradient(closest-side,var(--band) 62%,transparent),var(--tile) 50% 0/130px,var(--band)}
+.mean{font-style:var(--slant);color:var(--soft);max-width:34ch;text-wrap:balance}
+.invite{font-size:calc(var(--fs)*clamp(1.1rem,4.4vw,1.3rem));line-height:1.65;max-width:27em;text-wrap:balance}
+.pink{background:radial-gradient(closest-side,var(--band) 62%,rgba(246,219,222,0)),url(assets/tile.webp) 50% 0/130px,var(--band)}
 .date{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(8px,3vw,28px);width:min(100%,560px)}
-.date span{font-size:clamp(1.05rem,4.7vw,1.5rem);line-height:1.3}
+.date span{font-size:calc(var(--fs)*clamp(1.05rem,4.7vw,1.5rem));line-height:1.3}
 .date span:first-child{text-align:right}.date span:last-child{text-align:left}
-.date img{width:clamp(150px,42vw,230px);height:auto}
-.togo{font-size:clamp(1.15rem,4.8vw,1.4rem);color:var(--title)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:999px;font:inherit;text-decoration:none;cursor:pointer;color:var(--btn-ink);background:var(--btn);border:0;
+.date img{height:clamp(104px,30vw,160px);width:auto;max-width:none}
+[data-type=handwritten] .date img{height:clamp(84px,24vw,128px)}
+[data-type=modern] .date,[data-type=storybook] .date{grid-template-columns:1fr;gap:12px}[data-type=modern] .date *,[data-type=storybook] .date *{text-align:center;justify-self:center}
+.togo{font-size:calc(var(--fs)*clamp(1.15rem,4.8vw,1.4rem));color:var(--title)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:999px;font:inherit;letter-spacing:inherit;text-decoration:none;cursor:pointer;color:var(--title);background:var(--paper);border:0;
   box-shadow:0 3px 10px rgba(var(--cast),.28);outline:1.5px dashed var(--dash);outline-offset:-6px;transition:filter .2s}
 .btn:hover{filter:brightness(1.04)}.btn:focus-visible{outline:2px solid var(--title);outline-offset:3px}
 .place{position:relative;width:min(100%,520px);aspect-ratio:900/760}
 .place>.lace{position:absolute;inset:0;width:100%;height:100%}
-.place div{position:absolute;inset:18% 14% 16%;display:grid;align-content:center;justify-items:center}
-.place div img{width:62%;height:auto}
-.place p{font-size:clamp(1.05rem,4.6vw,1.35rem);line-height:1.3}
-.venue{max-width:30ch;text-wrap:balance}.venue b{display:block;font-weight:400;font-size:1.35rem;line-height:1.3;color:var(--title)}
-.end{background:var(--end);color:var(--end-ink);padding-bottom:88px}
-.end p{font-size:clamp(1.1rem,4.6vw,1.35rem);text-wrap:balance}
-.end img{width:min(100%,560px);height:auto}
-
-/* ---------- the envelope ---------- */
-#env{position:fixed;inset:0 0 auto;height:100svh;z-index:10;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:var(--band) var(--tile) 50% 50%/130px;transition:background-color .5s}
-.fold{position:relative;width:var(--bw);height:var(--bh);perspective:calc(var(--bw)*3);opacity:0;transition:opacity .7s}
-.ready .fold{opacity:1}
-.flap{position:absolute;will-change:transform}
-.flap img{position:absolute;inset:0;width:100%;height:100%}
-.top{left:0;top:0;width:100%;height:56.11%;transform-origin:50% 0;z-index:4}
-.bottom{left:0;bottom:0;width:100%;height:55.56%;transform-origin:50% 100%;z-index:3}
-.left{left:0;top:0;width:64%;height:100%;transform-origin:0 50%;z-index:1}
-.right{right:0;top:0;width:64%;height:100%;transform-origin:100% 50%;z-index:2}
-.shade{position:absolute;inset:0;background:radial-gradient(closest-side,rgba(var(--cast),.10),rgba(var(--cast),.46));box-shadow:0 18px 50px rgba(var(--cast),.35)}
-.open#env{background-color:transparent;background-image:none;pointer-events:none}
-.open .shade{opacity:0;transition:opacity 1.3s .35s}
-.open .flap{transition:transform 1.5s cubic-bezier(.45,.05,.25,1),opacity .5s 1.15s;opacity:0}
-.open .top{transform:rotateX(172deg)}
-.open .bottom{transform:rotateX(-172deg);transition-delay:.14s,1.25s}
-.open .left{transform:rotateY(-172deg);transition-delay:.32s,1.4s}
-.open .right{transform:rotateY(172deg);transition-delay:.32s,1.4s}
-.tag{position:absolute;left:50%;top:71.5%;translate:-50% 0;z-index:6;width:max-content;max-width:78%;padding:calc(var(--u)*2.6) calc(var(--u)*6.5);text-align:center;color:var(--title);background:linear-gradient(var(--tag),var(--tag2));border-radius:calc(var(--u)*1.6);
-  box-shadow:0 2px 3px rgba(var(--cast),.35),0 8px 18px rgba(var(--cast),.28);outline:1.5px dashed var(--dash);outline-offset:calc(var(--u)*-1.3);font-size:max(15px,calc(var(--u)*4.4));line-height:1.35;transition:opacity .35s}
-.tag b{display:block;font-weight:400;font-size:1.25em}
-.opening .tag{opacity:0}
-#ring{position:absolute;z-index:7;left:50%;top:50.3%;width:calc(var(--u)*33);aspect-ratio:320/394;translate:-50% -18.5%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#ring canvas{width:100%;height:100%;display:block}
-.glint{position:absolute;width:26%;aspect-ratio:1;translate:-50% -50%;pointer-events:none;background:radial-gradient(circle,#fff 0 6%,rgba(255,255,255,.55) 9%,transparent 30%),linear-gradient(#fff,#fff) 50%/3% 100% no-repeat,linear-gradient(#fff,#fff) 50%/100% 3% no-repeat;-webkit-mask:radial-gradient(closest-side,#000,transparent);mask:radial-gradient(closest-side,#000,transparent);animation:glint 3.4s var(--t,0s) infinite;opacity:0}
-@keyframes glint{0%,62%,100%{opacity:0;transform:scale(.2) rotate(0)}76%{opacity:1;transform:scale(1) rotate(40deg)}90%{opacity:0;transform:scale(.3) rotate(70deg)}}
+.place div{position:absolute;inset:18% 14% 16%;display:grid;align-content:center;justify-items:center;gap:4px}
+.place div img{width:var(--hi);height:auto}
+.place p{font-size:calc(var(--fs)*clamp(1.05rem,4.6vw,1.35rem));line-height:1.3}
+.venue{max-width:30ch;text-wrap:balance}.venue b{display:block;font-weight:400;font-size:calc(1.35rem*var(--fs));line-height:1.3;color:var(--title)}
+.end{background:var(--wine);color:#fdeef0;padding-bottom:96px}
+.end p{font-size:calc(var(--fs)*clamp(1.1rem,4.6vw,1.35rem));text-wrap:balance}
+.end img{width:min(100%,var(--so));height:auto}
+.end :focus-visible{outline-color:#fdeef0}
 #petals{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
 
-/* ---------- choosing a look ---------- */
-#looks{display:none}
-.fit{--h:calc(100svh - 92px)}
-.fit .hero,.fit #env{height:calc(100svh - 92px)}
-#swap{position:fixed;right:12px;bottom:12px;z-index:31;display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 16px 6px 8px;border:0;border-radius:999px;font:15px/1 Tiro,Georgia,serif;color:var(--btn-ink);background:var(--btn);box-shadow:0 2px 12px rgba(var(--cast),.45);cursor:pointer}
-#swap i{width:32px;height:32px;border-radius:50%;background:conic-gradient(#c6d7ed 0 20%,#cdc3e8 0 40%,#f3d0d4 0 60%,#1f2f5c 0 80%,#761630 0);box-shadow:inset 0 0 0 2px rgba(255,255,255,.75),0 0 0 1px var(--dash)}
-.choosing #swap{bottom:104px;padding-left:16px}.choosing #swap i{display:none}
-.choosing body{padding-bottom:92px}
-.choosing #looks{position:fixed;inset:auto 0 0;z-index:30;height:92px;display:flex;justify-content:center;gap:2px;padding:8px 6px;background:var(--paper);box-shadow:0 -4px 20px rgba(var(--cast),.3)}
-#looks button{flex:0 1 84px;min-width:0;padding:4px 0;border:0;border-radius:12px;background:none;color:var(--ink);font:14px/1.2 Tiro,Georgia,serif;cursor:pointer}
-#looks i{display:block;width:42px;height:42px;margin:0 auto 5px;border-radius:50%;background:radial-gradient(circle,var(--lotus) 0 22%,var(--cloth) 24%);border:3px double var(--thread);box-shadow:0 0 0 1px var(--dash)}
-#looks [aria-pressed=true] i{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--title)}
-#looks [aria-busy=true] i{animation:busy .8s infinite alternate}
-@keyframes busy{to{opacity:.4}}
+/* ---------- choosing the lettering ---------- */
+#types{display:none}
+.fit{--h:calc(100svh - 104px)}
+.fit .hero{height:calc(100svh - 104px)}
+#swap{position:fixed;right:12px;bottom:12px;z-index:31;display:flex;align-items:center;gap:9px;min-height:46px;padding:6px 18px 6px 7px;border:0;border-radius:999px;font:16px/1 Tiro,Georgia,serif;color:var(--title);background:var(--paper);box-shadow:0 2px 12px rgba(var(--cast),.45);cursor:pointer}
+#swap i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--title);color:#fff;font:18px/1 Tiro,Georgia,serif}
+.choosing #swap{bottom:116px;padding-left:18px}.choosing #swap i{display:none}
+.choosing body{padding-bottom:104px}
+.choosing #types{position:fixed;inset:auto 0 0;z-index:30;height:104px;display:flex;gap:6px;padding:10px 12px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;background:var(--paper);box-shadow:0 -4px 20px rgba(var(--cast),.3)}
+#types::-webkit-scrollbar{display:none}
+#types button{flex:0 0 100px;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:2px;padding:8px 8px 6px;border:0;border-radius:12px;background:none;color:var(--ink);font:15px/1.2 Tiro,Georgia,serif;cursor:pointer;outline-offset:-3px}
+#types button:first-child{margin-left:auto}#types button:last-child{margin-right:auto}
+#types img{max-width:84px;max-height:42px;width:auto;height:auto}
+#types [aria-pressed=true]{background:var(--band);color:var(--title);box-shadow:inset 0 0 0 1.5px var(--title)}
+#types [aria-busy=true] img{animation:busy .8s infinite alternate}
+@keyframes busy{to{opacity:.35}}
 
 /* ---------- the reveal ---------- */
 .sew{-webkit-mask:linear-gradient(100deg,#000 47%,transparent 53%) 100% 0/220% 100% no-repeat;mask:linear-gradient(100deg,#000 47%,transparent 53%) 100% 0/220% 100% no-repeat}
-.shown .sew{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 1.5s var(--d,0s) ease-in-out,mask-position 1.5s var(--d,0s) ease-in-out}
-.up{opacity:0;transform:translateY(12px)}
-.shown .up{opacity:1;transform:none;transition:opacity .9s var(--d,0s),transform .9s var(--d,0s) cubic-bezier(.2,.8,.2,1)}
+.shown .sew{-webkit-mask-position:0 0;mask-position:0 0;transition:-webkit-mask-position 1.4s var(--d,0s) ease-in-out,mask-position 1.4s var(--d,0s) ease-in-out}
+.up{opacity:0}
+.shown .up{opacity:1;transition:opacity .9s var(--d,0s)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
 </style>
 </head>
 <body class="sealed">
 
-<main id="card">
-  <div class="hero">
-    <div class="card">
-      <img class="lace" data-art="frame" alt="">
+<main>
+  <div class="hero" id="hero">
+    <div class="line above"><img data-type-art="title" alt="Utkarsh and Sakshi"></div>
+    <div class="env behind" id="behind"><img src="assets/env-lining.webp" width="1080" height="864" alt=""><img class="inside" id="inside" src="assets/env-inside.webp" width="1080" height="726" alt=""></div>
+    <div class="card" id="card">
+      <img class="lace" src="assets/frame.webp" alt="">
       <div class="words">
-        <img class="ganesh up" style="--d:.1s" data-art="ganesh" width="520" height="542" alt="Shri Ganesh">
-        <p class="namah up" style="--d:.3s" lang="hi">॥ श्री गणेशाय नमः ॥</p>
-        <p class="with up" style="--d:.55s">Together with their families</p>
+        <img class="ganesh" src="assets/ganesh.webp" width="520" height="542" alt="Shri Ganesh">
+        <p class="namah" lang="hi">॥ श्री गणेशाय नमः ॥</p>
+        <p class="with">Together with their families</p>
         <h1 class="names">
-          <img class="a sew" style="--d:.8s" data-art="utkarsh" width="820" height="356" alt="Utkarsh">
-          <span class="slot" id="slot"><img class="amp up" style="--d:1.5s" data-art="amp" width="324" height="346" alt="and"></span>
-          <img class="b sew" style="--d:1.7s" data-art="sakshi" width="756" height="410" alt="Sakshi">
+          <img class="a sew" data-type-art="utkarsh" alt="Utkarsh"><span class="en up" style="--d:.8s" aria-hidden="true">Utkarsh</span>
+          <img class="amp up" style="--d:.9s" data-type-art="amp" alt="and">
+          <img class="b sew" style="--d:1.1s" data-type-art="sakshi" alt="Sakshi"><span class="en up" style="--d:1.9s" aria-hidden="true">Sakshi</span>
         </h1>
-        <p class="engaged up" style="--d:2.5s">are getting engaged</p>
-        <p class="when up" style="--d:2.75s">Saturday, 16 January 2027<br>Hisar, Haryana</p>
+        <p class="engaged up" style="--d:2s">are getting engaged</p>
+        <p class="when up" style="--d:2.25s">Saturday, 16 January 2027<br>Hisar, Haryana</p>
       </div>
     </div>
+    <button class="env front" id="front" type="button" aria-label="Open the invitation"><img src="assets/env-pocket.webp" width="1080" height="864" alt=""><img class="flap" id="flap" src="assets/env-flap.webp" width="1080" height="726" alt=""></button>
+    <p class="line below" id="hint">One moment</p>
   </div>
 
+  <div id="rest" inert>
   <div class="ribbon"></div>
   <section>
     <p class="shlok" lang="sa"><span>वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।</span><span>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥</span></p>
@@ -174,8 +180,8 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
   </section>
 
   <div class="ribbon"></div>
-  <section class="blue" aria-label="Date">
-    <div class="date"><span>Saturday</span><img data-art="d16" width="454" height="367" alt="16"><span>January 2027</span></div>
+  <section class="pink" aria-label="Date">
+    <div class="date"><span>Saturday</span><img data-type-art="d16" alt="16"><span>January 2027</span></div>
     <p class="togo" id="togo"></p>
     <a class="btn" id="cal" target="_blank" rel="noopener" href="#">Add to calendar</a>
   </section>
@@ -183,8 +189,8 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
   <div class="ribbon"></div>
   <section aria-label="Venue">
     <div class="place">
-      <img class="lace" data-art="oval" alt="">
-      <div><img data-art="hisar" width="604" height="345" alt="Hisar"><p>Haryana</p></div>
+      <img class="lace" src="assets/oval.webp" alt="">
+      <div><img data-type-art="hisar" alt="Hisar"><p>Haryana</p></div>
     </div>
     <p class="venue" id="venue">We'll add the venue and timings here soon.</p>
     <a class="btn" id="map" target="_blank" rel="noopener" href="#" hidden>Open in Maps</a>
@@ -193,26 +199,16 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
   <div class="ribbon"></div>
   <section class="end">
     <p>We can't wait to celebrate with you.</p>
-    <img data-art="signoff" width="1240" height="300" alt="Utkarsh and Sakshi">
+    <img data-type-art="signoff" alt="Utkarsh and Sakshi">
     <a class="btn" id="rsvp" target="_blank" rel="noopener" href="#" hidden>RSVP on WhatsApp</a>
     <button class="btn" id="again" type="button">Seal the envelope again</button>
   </section>
+  </div>
 </main>
 
-<div id="env">
-  <div class="fold" id="fold">
-    <div class="shade"></div>
-    <div class="flap left"><img data-art="flap-left" alt=""></div>
-    <div class="flap right"><img data-art="flap-right" alt=""></div>
-    <div class="flap bottom"><img data-art="flap-bottom" alt=""></div>
-    <div class="flap top"><img data-art="flap-top" alt=""></div>
-    <p class="tag"><b>Utkarsh &amp; Sakshi</b><span id="hint">One moment</span></p>
-    <button id="ring" type="button" aria-label="Open the invitation"><canvas id="gem" width="320" height="394"></canvas><i class="glint" style="left:38%;top:14%"></i><i class="glint" style="left:63%;top:20%;--t:1.5s"></i></button>
-  </div>
-</div>
 <canvas id="petals" aria-hidden="true"></canvas>
-<div id="looks" role="group" aria-label="Choose a colour"></div>
-<button id="swap" type="button" aria-expanded="false" aria-controls="looks"><i></i><span>Colours</span></button>
+<div id="types" role="group" aria-label="Choose the lettering"></div>
+<button id="swap" type="button" aria-expanded="false" aria-controls="types"><i aria-hidden="true">Aa</i><span>Fonts</span></button>
 
 <script>
 /* ===== Fill these in when they're decided. The page updates itself. ===== */
@@ -223,21 +219,23 @@ const EVENT = {
   address: '',     // e.g. 'Street, Hisar, Haryana'
   map: '',         // Google Maps link to the venue
   whatsapp: '',    // RSVP number with country code, e.g. '919800000000'
-  colours: true    // shows the Colours button; set to false once the final look is chosen (and put it on <html data-look>)
+  fonts: true      // shows the Fonts button; set to false once the lettering is chosen (and put it on <html data-type>)
 };
 {
-const $ = id => document.getElementById(id), body = document.body, env = $('env'), ring = $('ring'), gem = $('gem'), slot = $('slot'), card = $('card');
+const $ = id => document.getElementById(id), root = document.documentElement, body = document.body;
+const hero = $('hero'), card = $('card'), front = $('front'), behind = $('behind'), flap = $('flap'), inside = $('inside'), swap = $('swap'), types = $('types');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms)), rand = (a, b) => a + Math.random() * (b - a);
 let state = 'loading';
-const LOOKS = {   // swatch: cloth, thread, lotus; petals: fill and edge, mostly the first, some of the second
-  ice:      { name: 'Ice blue', cloth: '#c6d7ed', thread: '#ffffff', lotus: '#f7d0d9', petals: [['#ffffff', '#a9c1df'], ['#f3cbd5', '#dba3b3']] },
-  lavender: { name: 'Lavender', cloth: '#cdc3e8', thread: '#ffffff', lotus: '#eec0e0', petals: [['#ffffff', '#b7a8dc'], ['#e6c3e4', '#c395c6']] },
-  blush:    { name: 'Blush',    cloth: '#f3d0d4', thread: '#fffcf7', lotus: '#e58ea0', petals: [['#fffaf4', '#dfa9b3'], ['#eb9fb0', '#cc7489']] },
-  midnight: { name: 'Midnight', cloth: '#1f2f5c', thread: '#d4dff2', lotus: '#7c9ae8', petals: [['#e9effa', '#9db0d8'], ['#8ea8ec', '#6681cb']] },
-  maroon:   { name: 'Maroon',   cloth: '#761630', thread: '#eece92', lotus: '#f08a8e', petals: [['#d8344f', '#a31b36'], ['#f3b340', '#cf8a1c']] }
+/* the embroidered lettering in each style, with its picture sizes; "text" is the typeface used for everything that isn't embroidered */
+const TYPES = {
+  script:      { name: 'Script', text: 'Tiro', size: { utkarsh: [738, 293], sakshi: [676, 288], amp: [256, 238], d16: [356, 238], hisar: [635, 288], title: [1252, 223], signoff: [1252, 223] } },
+  handwritten: { name: 'Handwritten', text: 'Laila', size: { utkarsh: [986, 251], sakshi: [787, 245], amp: [166, 130], d16: [232, 145], hisar: [686, 226], title: [1434, 187], signoff: [1434, 187] } },
+  storybook:   { name: 'Storybook', text: 'Martel', size: { utkarsh: [795, 189], sakshi: [666, 189], amp: [153, 167], d16: [271, 226], hisar: [530, 167], title: [1240, 143], signoff: [1240, 143] } },
+  modern:      { name: 'Modern', text: 'Mukta', size: { utkarsh: [734, 194], sakshi: [604, 197], amp: [128, 151], d16: [258, 226], hisar: [462, 176], title: [1169, 150], signoff: [1169, 150] } },
+  hindi:       { name: 'Hindi', text: 'Tiro', size: { utkarsh: [587, 288], sakshi: [542, 289], amp: [226, 176], d16: [232, 222], hisar: [562, 272], title: [1096, 222], signoff: [1096, 222] } }
 };
-let look = document.documentElement.dataset.look;
+let type = root.dataset.type;
 
 /* ---------- date, calendar, venue ---------- */
 const [Y, M, D] = EVENT.date.split('-').map(Number);
@@ -258,106 +256,103 @@ if (EVENT.venue || EVENT.time) {
 if (EVENT.map) { $('map').href = EVENT.map; $('map').hidden = false; }
 if (EVENT.whatsapp) { $('rsvp').href = 'https://wa.me/' + EVENT.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent("We'll be there for Utkarsh & Sakshi's engagement!"); $('rsvp').hidden = false; }
 
-/* ---------- the ring: 35 ray-traced views, blended as it turns ---------- */
-const ANG = []; for (let a = -16; a <= 16; a += 2) ANG.push(a); for (let a = 24; a < 164; a += 8) ANG.push(a);
-let sheet = new Image(); const g = gem.getContext('2d'), FW = 320, FH = 394;
-let turn = 0, spin = 0, lastDrawn = null;
-function drawRing(deg) {
-  if (!sheet.naturalWidth) return;
-  const a = ((deg + 16) % 180 + 180) % 180 - 16;           // the ring looks the same every half turn
-  if (lastDrawn !== null && Math.abs(a - lastDrawn) < .04) return; lastDrawn = a;
-  let i = ANG.length - 1; while (i > 0 && ANG[i] > a) i--;
-  const j = (i + 1) % ANG.length, hi = j ? ANG[j] : 164, f = (a - ANG[i]) / (hi - ANG[i]);
-  const put = (n, al) => { g.globalAlpha = al; g.drawImage(sheet, n % 7 * FW, (n / 7 | 0) * FH, FW, FH, 0, 0, FW, FH); };
-  g.clearRect(0, 0, FW, FH); put(i, 1); if (f > .02) put(j, f);
-}
-
-/* ---------- jasmine and lotus petals ---------- */
+/* ---------- rose petals ---------- */
+const ROSE = [['#a01f45', '#d5496f'], ['#7d1b3b', '#b43358'], ['#bd2f55', '#e0698a']];      // tip, base: deep enough to show on blush, cream and wine
 const pc = $('petals'), px = pc.getContext('2d'); let P = [], VW = 0, VH = 0;
+const SPRITE = ROSE.map(([tip, base]) => {                                                  // each petal is drawn once, then stamped
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 96; g.translate(48, 48); g.scale(2, 2);
+  const edge = new Path2D('M1 21C-9 17 -18 5 -17 -7C-16 -17 -9 -20 -3 -18.5C1 -17.5 3 -20.5 8 -19C16 -17 18 -8 16 0C14 10 8 18 1 21Z');
+  const f = g.createLinearGradient(-8, -18, 8, 20); f.addColorStop(0, tip); f.addColorStop(.55, tip); f.addColorStop(1, base); g.fillStyle = f; g.fill(edge);
+  g.save(); g.clip(edge); g.strokeStyle = base; g.globalAlpha = .55; g.lineWidth = 1; g.beginPath(); for (const x of [-10, -5, 0, 5, 10]) { g.moveTo(0, 20); g.quadraticCurveTo(x * .9, 6, x, -9); } g.stroke(); g.restore();
+  g.strokeStyle = 'rgba(255,226,230,.75)'; g.lineWidth = 1.1; g.stroke(edge); return c;
+});
 function size() { const r = Math.min(2, devicePixelRatio || 1); VW = innerWidth; VH = innerHeight; pc.width = VW * r; pc.height = VH * r; px.setTransform(r, 0, 0, r, 0, 0); }
-function petal(x, y, vx, vy, keep) { const kind = Math.random() < .3 ? 1 : 0, [c, e] = LOOKS[look].petals[kind]; P.push({ kind, x, y, vx, vy, keep, r: rand(0, 6), vr: rand(-.03, .03), f: rand(0, 6), vf: rand(.015, .05), s: rand(5, 9), c, e, p: rand(0, 6) }); }
+const edgeX = () => { const side = Math.max(VW * .13, (VW - card.offsetWidth) / 2 + card.offsetWidth * .1); return Math.random() < .5 ? rand(0, side) : VW - rand(0, side); };   // down the lace borders, beside the words
+function petal(x, y, vx, vy, fall, keep) { P.push({ img: SPRITE[Math.random() * 3 | 0], x, y, vx, vy, fall, keep, r: rand(0, 6), vr: rand(-.035, .035), f: rand(0, 6), vf: rand(.015, .05), s: rand(18, 34), p: rand(0, 6) }); }
+let last = 0;
 function drawPetals(t) {
+  const k = Math.min(3, (t - last) / 16.7 || 1), drag = .982 ** k, words = card.offsetWidth * .36;   // k keeps the pace the same on 60 and 120 Hz screens
   px.clearRect(0, 0, VW, VH);
   P = P.filter(p => {
-    p.vx *= .985; p.vy += (.75 - p.vy) * .02; p.x += p.vx + Math.sin(t / 900 + p.p) * .4; p.y += p.vy; p.r += p.vr; p.f += p.vf;
-    if (p.y > VH + 20) { if (!p.keep || scrollY > VH * .5) return false; p.y = -20; p.x = rand(0, VW); }
-    px.save(); px.translate(p.x, p.y); px.rotate(p.r); px.scale(Math.cos(p.f), 1);
-    px.beginPath(); px.moveTo(0, -p.s); px.bezierCurveTo(p.s * .8, -p.s * .5, p.s * .6, p.s * .7, 0, p.s); px.bezierCurveTo(-p.s * .6, p.s * .7, -p.s * .8, -p.s * .5, 0, -p.s);
-    px.fillStyle = p.c; px.fill(); px.strokeStyle = p.e; px.lineWidth = .8; px.stroke(); px.restore(); return true;
+    const off = p.x - VW / 2; if (state === 'open' && Math.abs(off) < words) p.vx += (off < 0 ? -.045 : .045) * k;   // a light breeze clears the names
+    p.vx *= drag; p.vy += (p.fall - p.vy) * .03 * k; p.x += (p.vx + (p.keep ? 0 : Math.sin(t / 900 + p.p) * .5)) * k; p.y += p.vy * k; p.r += p.vr * k; p.f += p.vf * k;
+    if (p.y > VH + 30) { if (!p.keep || scrollY > VH * .5) return false; p.y = -30; p.x = edgeX(); }
+    const c = Math.cos(p.f); px.save(); px.translate(p.x, p.y); px.rotate(p.r); px.scale(Math.sign(c || 1) * Math.max(.18, Math.abs(c)), 1); px.drawImage(p.img, -p.s / 2, -p.s / 2, p.s, p.s); px.restore(); return true;
   });
 }
-function loop(t) {
-  spin *= .972; turn += spin;
-  if (scrollY < innerHeight) drawRing(turn + Math.sin(t / 1500) * 11 + scrollY * .25);
-  if (P.length) { drawPetals(t); pc.style.opacity = Math.max(0, 1 - scrollY / (VH * .45)); }   // clear of the text below
-  requestAnimationFrame(loop);
-}
+function loop(t) { if (P.length) { drawPetals(t); pc.style.opacity = Math.max(0, 1 - scrollY / (VH * .45)); } last = t; requestAnimationFrame(loop); }   // clear of the text below
 
 /* ---------- opening and sealing ---------- */
+const turned = d => `perspective(${front.offsetWidth * 3.4}px) rotateX(${d}deg)`;
+function journey() {   // where the card and the envelope are at each moment, worked out for this screen
+  const e = { x: front.offsetLeft, y: front.offsetTop, w: front.offsetWidth, h: front.offsetHeight }, c = { y: card.offsetTop, w: card.offsetWidth, h: card.offsetHeight }, H = hero.offsetHeight;
+  const small = .9 * e.w / c.w, y0 = e.y + e.h * .05, y1 = Math.max(8, H * .03), drop = Math.max(0, H * .62 - e.y), away = H - e.y + e.w * .7;
+  const mix = (a, b, k) => a + (b - a) * k, ease = (t, a, b) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; };
+  const N = 48, cards = [], envs = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, rise = ease(t, 0, .6), leave = ease(t, .42, .92), grow = ease(t, .56, 1);
+    const top = mix(mix(y0, y1, rise), c.y, grow), scale = mix(small, 1, grow), down = mix(drop * rise, away, leave), foot = e.y + down + e.h * .93;
+    cards.push({ transform: `translateY(${top - c.y}px) scale(${scale})`, clipPath: `inset(0 0 ${Math.max(0, c.h - (foot - top) / scale)}px 0)` });   // the part still in the pocket ends inside it
+    envs.push({ transform: `translateY(${down}px)` });
+  }
+  return { cards, envs };
+}
 async function open() {
   if (state !== 'sealed') return; state = 'opening';
-  env.classList.add('opening'); ring.disabled = true;
+  const lifted = calm ? '' : getComputedStyle(flap).transform; hero.classList.add('opening'); hero.classList.remove('sealed-up'); front.disabled = true;
   if (!calm) {
-    spin = 15;
-    ring.animate([{ transform: 'none' }, { transform: 'translateY(-7%) scale(1.22)' }], { duration: 620, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'forwards' });
-    const b = ring.getBoundingClientRect(); for (let i = 0; i < 34; i++) petal(b.left + b.width / 2, b.top + b.height * .25, rand(-6, 6), rand(-8, 1));
+    const { cards, envs } = journey(), T = 2300, on = { duration: T, delay: 620, fill: 'both' };
+    const out = card.animate(cards, on); front.animate(envs, on); behind.animate(envs, on);
+    await flap.animate([{ transform: lifted === 'none' ? turned(0) : lifted }, { transform: turned(90) }], { duration: 440, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' }).finished;
+    flap.style.visibility = 'hidden'; inside.style.visibility = 'visible';
+    inside.animate([{ transform: turned(-90), filter: 'brightness(.7)' }, { transform: turned(0), filter: 'none' }], { duration: 560, easing: 'cubic-bezier(.15,.6,.3,1)', fill: 'backwards' });
+    const b = front.getBoundingClientRect(); for (let i = 0; i < 46; i++) petal(b.left + b.width * rand(.3, .7), b.top + b.height * rand(.1, .4), rand(-10, 10), rand(-13, -3), rand(2, 3.4));
+    await wait(T * .62); body.classList.add('shown'); for (let i = 0; i < 30; i++) petal(edgeX(), rand(-VH * .7, -20), 0, 1.5, rand(1.4, 2.4));
+    await out.finished;
   }
-  await wait(560); env.classList.add('open');
-  await wait(620); body.classList.add('shown');
-  if (!calm) {
-    const a = ring.getBoundingClientRect(), z = slot.getBoundingClientRect(), s = z.width / ring.offsetWidth;
-    for (let i = 0; i < 26; i++) petal(rand(0, VW), rand(-VH * .5, -10), 0, rand(.6, 1.6));
-    const from = getComputedStyle(ring).transform, m = new DOMMatrix(from);
-    const dx = z.left + z.width / 2 - (a.left + a.width / 2), dy = z.top + z.height / 2 - (a.top + a.height / 2);
-    await ring.animate([{ transform: from }, { transform: `translate(${m.e + dx}px,${m.f + dy}px) scale(${s})` }], { duration: 1250, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'forwards' }).finished;
-  }
-  slot.append(gem); ring.style.visibility = 'hidden';
-  body.classList.remove('sealed'); env.style.pointerEvents = 'none'; state = 'open';
-  await wait(900); if (state === 'open') env.style.visibility = 'hidden';
-  if (!calm) for (let i = 0; i < 6; i++) petal(rand(0, VW), rand(-VH, 0), 0, .7, true);
+  body.classList.add('shown'); body.classList.remove('sealed'); hero.classList.add('done'); hero.classList.remove('opening'); $('rest').inert = false; state = 'open';
+  inside.style.visibility = ''; [card, front, behind].forEach(x => x.getAnimations().forEach(a => a.cancel()));
+  if (!calm) for (let i = 0; i < 8; i++) petal(edgeX(), rand(-VH, -20), 0, 1, 1.1, true);
 }
 function seal() {
-  scrollTo(0, 0); P = []; px.clearRect(0, 0, VW, VH);
-  ring.getAnimations().forEach(a => a.cancel()); ring.prepend(gem); ring.disabled = false; ring.style.visibility = env.style.visibility = env.style.pointerEvents = '';
-  body.classList.add('sealed'); body.classList.remove('shown'); env.classList.remove('open', 'opening'); state = 'sealed'; ring.focus({ preventScroll: true });
+  scrollTo(0, 0); P = []; px.clearRect(0, 0, VW, VH); flap.getAnimations().forEach(a => a.cancel()); flap.style.visibility = inside.style.visibility = '';
+  body.classList.add('sealed'); body.classList.remove('shown'); hero.classList.remove('done', 'opening'); hero.classList.add('sealed-up'); $('rest').inert = true; front.disabled = false; state = 'sealed'; front.focus({ preventScroll: true });
 }
-env.addEventListener('click', open); $('again').addEventListener('click', seal); addEventListener('resize', size); size();
+hero.addEventListener('click', open); $('again').addEventListener('click', seal); addEventListener('resize', size); size();
 
-/* ---------- dressing the page: every picture arrives before anything changes ---------- */
+/* ---------- lettering: every picture and typeface arrives before anything changes ---------- */
 const within = (ms, job) => Promise.race([job, new Promise(r => setTimeout(r, ms))]);   // a slow picture never locks the envelope
 const fetched = src => new Promise(r => { const p = new Image(); p.onload = p.onerror = () => r(p); p.src = src; });
-const arts = [...document.querySelectorAll('[data-art]')], from = n => 'assets/' + (n === 'ice' ? '' : n + '/');
+const arts = [...document.querySelectorAll('[data-type-art]')], from = (n, k) => `assets/type/${n}/${k}.webp`;
+const early = arts.filter(p => p.closest('.hero')), still = [...hero.querySelectorAll('img:not([data-type-art])')];
 let latest = 0;
 async function wear(n) {
-  const turnNo = ++latest, bar = $('looks').querySelector(`[data-pick=${n}]`), first = state === 'loading';
-  bar.setAttribute('aria-busy', true);
-  // the envelope and card first; the lower sections follow on their own
-  const early = arts.filter(p => p.closest('.hero, #env')), ringSheet = fetched(from(n) + 'ring.webp');
-  const swap = async () => {
-    look = document.documentElement.dataset.look = n; arts.forEach(p => { p.src = from(n) + p.dataset.art + '.webp'; });
-    P.forEach(p => { [p.c, p.e] = LOOKS[n].petals[p.kind]; });
-    const s = await within(first ? 15000 : 3000, ringSheet); if (s) { sheet = s; lastDrawn = null; } else ringSheet.then(x => { if (look === n) { sheet = x; lastDrawn = null; } });
-    document.querySelector('[name=theme-color]').content = LOOKS[n].cloth;
-    for (const q of $('looks').children) q.setAttribute('aria-pressed', q.dataset.pick === n);
+  const turnNo = ++latest, pick = types.querySelector(`[data-pick=${n}]`), first = state === 'loading';
+  pick.setAttribute('aria-busy', true);
+  const change = async () => {
+    type = root.dataset.type = n;
+    arts.forEach(p => { const k = p.dataset.typeArt; [p.width, p.height] = TYPES[n].size[k]; p.src = from(n, k); });
+    for (const q of types.children) q.setAttribute('aria-pressed', q.dataset.pick === n);
     await within(1200, Promise.all(early.map(p => p.decode().catch(() => {}))));
   };
-  await within(15000, Promise.all([ringSheet, ...early.map(p => fetched(from(n) + p.dataset.art + '.webp'))]));
-  bar.removeAttribute('aria-busy'); if (turnNo !== latest) return;
-  if (!first && !calm && document.startViewTransition) await document.startViewTransition(swap).updateCallbackDone.catch(() => {}); else await swap();
+  await within(15000, Promise.all([...early.map(p => fetched(from(n, p.dataset.typeArt))), within(3000, document.fonts.load(`17px ${TYPES[n].text}`, 'aश्री').catch(() => {})), ...(first ? still.map(p => fetched(p.src)) : [])]));
+  pick.removeAttribute('aria-busy'); if (turnNo !== latest) return;
+  if (!first && !calm && document.startViewTransition) await document.startViewTransition(change).updateCallbackDone.catch(() => {}); else await change();
 }
-$('looks').innerHTML = Object.entries(LOOKS).map(([k, l]) => `<button type="button" data-pick="${k}" style="--cloth:${l.cloth};--thread:${l.thread};--lotus:${l.lotus}"><i></i>${l.name}</button>`).join('');
+types.innerHTML = Object.entries(TYPES).map(([k, t]) => `<button type="button" data-pick="${k}"><img width="${t.size.utkarsh[0]}" height="${t.size.utkarsh[1]}" alt=""><span>${t.name}</span></button>`).join('');
 function choosing(on) {
-  const root = document.documentElement, tall = card.firstElementChild, before = tall.offsetHeight;
-  root.classList.toggle('choosing', on); root.classList.toggle('fit', on && scrollY < 40);       // at the top, the envelope makes room for the swatches
-  if (scrollY >= 40) scrollBy({ top: tall.offsetHeight - before, behavior: 'instant' });
-  $('swap').setAttribute('aria-expanded', on); $('swap').lastElementChild.textContent = on ? 'Done' : 'Colours';
+  const before = hero.offsetHeight;
+  if (on) for (const q of types.children) q.firstElementChild.src = from(q.dataset.pick, 'utkarsh');
+  root.classList.toggle('choosing', on); root.classList.toggle('fit', on && scrollY < 40);       // at the top, the envelope makes room for the choices
+  if (scrollY >= 40) scrollBy({ top: hero.offsetHeight - before, behavior: 'instant' });
+  swap.setAttribute('aria-expanded', on); swap.lastElementChild.textContent = on ? 'Done' : 'Fonts';
+  const q = types.querySelector('[aria-pressed=true]'); if (on && q) types.scrollLeft = q.offsetLeft - (types.clientWidth - q.offsetWidth) / 2;
 }
-$('swap').hidden = !EVENT.colours;
-$('swap').addEventListener('click', () => choosing(!document.documentElement.classList.contains('choosing')));
-$('looks').addEventListener('click', e => { const q = e.target.closest('button'); if (!q) return; wear(q.dataset.pick); try { history.replaceState(null, '', '#' + q.dataset.pick); } catch {} });   // the link now carries the choice
-addEventListener('hashchange', () => { const n = location.hash.slice(1); if (EVENT.colours && n === 'choose') choosing(true); if (LOOKS[n] && n !== look) wear(n); });
-if (EVENT.colours && location.hash === '#choose') choosing(true);
-wear(look).then(() => { requestAnimationFrame(loop); env.classList.add('ready'); $('hint').textContent = 'Tap the ring to open'; if (state === 'loading') state = 'sealed'; });
+swap.hidden = !EVENT.fonts;
+swap.addEventListener('click', () => choosing(!root.classList.contains('choosing')));
+types.addEventListener('click', e => { const q = e.target.closest('button'); if (!q) return; wear(q.dataset.pick); try { history.replaceState(null, '', '#' + q.dataset.pick); } catch {} });   // the link now carries the choice
+addEventListener('hashchange', () => { const n = location.hash.slice(1); if (EVENT.fonts && n === 'choose') choosing(true); if (TYPES[n] && n !== type) wear(n); });
+wear(type).then(() => { requestAnimationFrame(loop); hero.classList.add('ready', 'sealed-up'); $('hint').textContent = 'Tap the envelope to open'; if (state === 'loading') state = 'sealed'; if (EVENT.fonts && location.hash === '#choose') choosing(true); });
 }
 </script>
 </body>
