@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Utkarsh &amp; Sakshi's engagement</title>
-<meta name="claude:search" content="An animated engagement invitation for Utkarsh Punia and Sakshi Nain, 16 January 2027 in Hisar. An embroidered envelope or silk curtains open to one card: a cusped arch with jasmine, lanterns, pavilions and a lake palace, in blush or in ivory and gold, with a choice of cursive lettering. Also known as a digital engagement card, sagai invite or e-invite.">
+<meta name="claude:search" content="An animated engagement invitation for Utkarsh Punia and Sakshi Nain, 16 January 2027 in Hisar. An embroidered envelope or silk curtains open to one card: a cusped arch with jasmine, lanterns, pavilions and a lake palace, in blush, ice blue or ivory and gold, with a choice of cursive lettering. Also known as a digital engagement card, sagai invite or e-invite.">
 <meta name="description" content="Together with their families, Utkarsh Punia and Sakshi Nain invite you to their engagement on Saturday, 16 January 2027, at Hotel Lazeez, Hisar.">
 <meta property="og:title" content="Utkarsh &amp; Sakshi are getting engaged">
 <meta property="og:description" content="Utkarsh Punia and Sakshi Nain, Saturday, 16 January 2027, Hotel Lazeez, Hisar. Tap to open your invitation.">
@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#fdeceb">
 <script>
 /* The opening, the colours and the lettering are set on <html>. A link such as #curtains-gold-allura chooses all three. */
-const CHOICES = { open: ['envelope', 'curtains'], look: ['blush', 'gold'], font: ['classic', 'babylonica', 'allura', 'signature'] };
+const CHOICES = { open: ['envelope', 'curtains'], look: ['blush', 'ice', 'gold'], font: ['classic', 'babylonica', 'allura', 'signature'] };
 const asked = () => Object.fromEntries(location.hash.slice(1).split('-').flatMap(w => Object.keys(CHOICES).filter(k => CHOICES[k].includes(w)).map(k => [k, w])));
 Object.assign(document.documentElement.dataset, asked());
 </script>
@@ -32,6 +32,7 @@ Object.assign(document.documentElement.dataset, asked());
   --bw:min(100vw,calc(var(--h)*.6)); --bh:min(var(--h),calc(100vw/.49)); --u:min(calc(var(--bw)/100),calc(var(--bh)/182));
   --ew:min(92vw,calc(var(--bw)*1.1),calc(var(--h)*.72));      /* the envelope, 1000 x 800 */
 }
+[data-look=ice]{--paper:#f7fafe; --cloth:#dfeaf7; --clear:rgba(223,234,247,0); --dash:#a9c1df; --title:#2f4f86; --ink:#2a4270; --soft:#4d658f; --cast:47,79,134; --tile:url(assets/ice/tile.webp); --valance:url(assets/ice/pelmet.webp)}      /* ice silk, white lace, navy */
 [data-look=gold]{--paper:#efe3d3; --cloth:#e3d3bf; --clear:rgba(227,211,191,0); --dash:#b8986b; --title:#4c4026; --ink:#594d35; --soft:#63573f; --cast:86,66,36; --tile:url(assets/gold/tile.webp); --valance:url(assets/gold/pelmet.webp)}      /* cream, sand, bronze and olive */
 @media(min-width:640px){:root{--h:95svh}}
 *{box-sizing:border-box;min-width:0}
@@ -174,7 +175,7 @@ a{color:var(--title)}
 <canvas id="petals" aria-hidden="true"></canvas>
 <button id="opts" type="button" aria-expanded="false" aria-controls="sheet" hidden><span>Options</span></button>
 <div id="sheet" role="group" aria-label="Options" hidden>
-  <fieldset data-of="look"><legend>Colours</legend><button type="button" data-pick="blush">Blush</button><button type="button" data-pick="gold">Ivory and gold</button></fieldset>
+  <fieldset data-of="look"><legend>Colours</legend><button type="button" data-pick="blush">Blush</button><button type="button" data-pick="ice">Ice blue</button><button type="button" data-pick="gold">Ivory and gold</button></fieldset>
   <fieldset data-of="font"><legend>Lettering</legend><button type="button" data-pick="classic">Original</button><button type="button" data-pick="babylonica">Babylonica</button><button type="button" data-pick="allura">Allura</button><button type="button" data-pick="signature">Signature</button></fieldset>
   <fieldset data-of="open"><legend>Opening</legend><button type="button" data-pick="envelope">Envelope</button><button type="button" data-pick="curtains">Curtains</button></fieldset>
   <button id="shut" type="button">Close</button>
@@ -210,14 +211,14 @@ if (EVENT.venue) { $('venue').textContent = ''; add($('venue'), 'b', EVENT.venue
 if (EVENT.map) { $('map').href = EVENT.map; $('map').hidden = false; }
 
 /* ---------- rose petals ---------- */
-const PETALS = { blush: [['#a01f45', '#d5496f'], ['#7d1b3b', '#b43358'], ['#bd2f55', '#e0698a']], gold: [['#8a683c', '#b08a52'], ['#6f5c3c', '#957444'], ['#68623f', '#8b8355']] };      // tip, base: deep enough to show on each cloth
+const PETALS = { blush: [['#a01f45', '#d5496f'], ['#7d1b3b', '#b43358'], ['#bd2f55', '#e0698a']], ice: [['#2f4f86', '#6f93cc'], ['#4a6fae', '#8fb0e0'], ['#b8486e', '#e08aa6']], gold: [['#8a683c', '#b08a52'], ['#6f5c3c', '#957444'], ['#68623f', '#8b8355']] };      // tip, base: deep enough to show on each cloth
 const pc = $('petals'), px = pc.getContext('2d'); let P = [], VW = 0, VH = 0;
 const SPRITE = Object.fromEntries(Object.entries(PETALS).map(([look, dyes]) => [look, dyes.map(([tip, base]) => {                                                  // each petal is drawn once, then stamped
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 96; g.translate(48, 48); g.scale(2, 2);
   const edge = new Path2D('M1 21C-9 17 -18 5 -17 -7C-16 -17 -9 -20 -3 -18.5C1 -17.5 3 -20.5 8 -19C16 -17 18 -8 16 0C14 10 8 18 1 21Z');
   const f = g.createLinearGradient(-8, -18, 8, 20); f.addColorStop(0, tip); f.addColorStop(.55, tip); f.addColorStop(1, base); g.fillStyle = f; g.fill(edge);
   g.save(); g.clip(edge); g.strokeStyle = base; g.globalAlpha = .55; g.lineWidth = 1; g.beginPath(); for (const x of [-10, -5, 0, 5, 10]) { g.moveTo(0, 20); g.quadraticCurveTo(x * .9, 6, x, -9); } g.stroke(); g.restore();
-  g.strokeStyle = look === 'gold' ? 'rgba(255,244,222,.75)' : 'rgba(255,226,230,.75)'; g.lineWidth = 1.1; g.stroke(edge); return c;
+  g.strokeStyle = { blush: 'rgba(255,226,230,.75)', ice: 'rgba(240,247,255,.8)', gold: 'rgba(255,244,222,.75)' }[look]; g.lineWidth = 1.1; g.stroke(edge); return c;
 })]));
 function size() { const r = Math.min(2, devicePixelRatio || 1); VW = innerWidth; VH = innerHeight; pc.width = VW * r; pc.height = VH * r; px.setTransform(r, 0, 0, r, 0, 0); }
 const edgeX = () => { const side = Math.max(VW * .13, (VW - card.offsetWidth) / 2 + card.offsetWidth * .1); return Math.random() < .5 ? rand(0, side) : VW - rand(0, side); };   // down the lace borders, beside the words
@@ -236,7 +237,7 @@ function drawPetals(t) {
 function loop(t) { stir(t); if (P.length) drawPetals(t); last = t; requestAnimationFrame(loop); }
 
 /* ---------- the curtains: one embroidered drape, bent row by row so it moves like cloth ---------- */
-const cloth = $('cloth'), cx = cloth.getContext('2d'), SILK = {}, SHADE = { blush: ['84,22,46', '110,30,60'], gold: ['58,42,18', '96,74,40'] }, bolt = document.createElement('canvas'), dusk = document.createElement('canvas');
+const cloth = $('cloth'), cx = cloth.getContext('2d'), SILK = {}, SHADE = { blush: ['84,22,46', '110,30,60'], ice: ['18,34,74', '40,66,120'], gold: ['58,42,18', '96,74,40'] }, bolt = document.createElement('canvas'), dusk = document.createElement('canvas');
 let CW = 0, CH = 0, CR = 1, BW = 0, LEAD = 0, LACE = 0, parted = 0;   // parted: 0 drawn shut, 1 fully open
 const LONG = 1800, WIDE = 724, clamp = x => Math.min(1, Math.max(0, x)), glide = k => k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2;
 function hang() {   // cut a half-width of curtain to this screen
@@ -247,7 +248,7 @@ function hang() {   // cut a half-width of curtain to this screen
   LACE = 24 * u; LEAD = tw * .36; BW = CW / 2 + LACE; bolt.width = Math.ceil(BW * CR); bolt.height = cloth.height;
   const g = bolt.getContext('2d'); g.scale(CR, CR); g.drawImage(silk, BW - tw, top, tw, th);
   for (let x = BW - tw, flip = true; x > 0; x -= tw * plain, flip = !flip) {   // more folds, mirrored so they run on
-    const w = tw * plain; g.save(); if (flip) { g.translate(x, 0); g.scale(-1, 1); } else g.translate(x - w, 0); g.drawImage(silk, 0, 0, silk.naturalWidth * plain, silk.naturalHeight, 0, top, w + .6, th); g.restore();
+    const w = tw * plain; g.save(); if (flip) { g.translate(x + 1, 0); g.scale(-1, 1); } else g.translate(x - w - .6, 0); g.drawImage(silk, 0, 0, silk.naturalWidth * plain, silk.naturalHeight, 0, top, w + 1.6, th); g.restore();      // each overlaps the last, so no seam shows
   }
   if (top < -1) { const d = $('pelmet').offsetHeight, f = g.createLinearGradient(0, d * .55, 0, d * 1.5); f.addColorStop(0, `rgba(${dark},.34)`); f.addColorStop(1, `rgba(${dark},0)`); g.globalCompositeOperation = 'source-atop'; g.fillStyle = f; g.fillRect(0, 0, BW, d * 1.5); }
   drape(parted, 0, 0);
@@ -344,7 +345,7 @@ async function choose(change) {
     Object.assign(now, { open: c.open, look: c.look, font: c.font }); for (const p of parts(c)) if (p.getAttribute('src') !== file(p, c)) p.src = file(p, c);
     if (curtains()) { if (state !== 'open') { parted = 0; shutAt = performance.now(); } hang(); }
     for (const b of document.querySelectorAll('[data-pick]')) b.setAttribute('aria-pressed', c[b.parentNode.dataset.of] === b.dataset.pick);
-    document.querySelector('[name=theme-color]').content = c.look === 'gold' ? (curtains() ? '#705f3e' : '#e3d3bf') : curtains() ? '#963252' : '#fdeceb'; $('again').ariaLabel = $('again').title = curtains() ? 'Close the curtains again' : 'Seal the envelope again';
+    document.querySelector('[name=theme-color]').content = { blush: ['#fdeceb', '#963252'], ice: ['#dfeaf7', '#36568f'], gold: ['#e3d3bf', '#705f3e'] }[c.look][+curtains()]; $('again').ariaLabel = $('again').title = curtains() ? 'Close the curtains again' : 'Seal the envelope again';
   };
   if (!first && !calm && document.startViewTransition) await document.startViewTransition(show).updateCallbackDone.catch(() => {}); else show();
 }
