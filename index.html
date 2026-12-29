@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Utkarsh &amp; Sakshi's engagement</title>
-<meta name="claude:search" content="An animated engagement invitation for Utkarsh and Sakshi, 16 January 2027 in Hisar. An embroidered blush envelope with a lotus clasp: tap it, the flap lifts and the card slides out. It has five lettering styles to choose from: script, handwritten, storybook, modern and Hindi. Also known as a digital engagement card, sagai invite or e-invite.">
-<meta name="description" content="Together with their families, Utkarsh and Sakshi invite you to their engagement on Saturday, 16 January 2027, in Hisar.">
+<meta name="claude:search" content="An animated engagement invitation for Utkarsh Punia and Sakshi Nain, 16 January 2027 in Hisar. An embroidered blush envelope with a lotus clasp: tap it, the flap lifts and the card slides out. It has five lettering styles to choose from: script, handwritten, storybook, modern and Hindi. Also known as a digital engagement card, sagai invite or e-invite.">
+<meta name="description" content="Together with their families, Utkarsh Punia and Sakshi Nain invite you to their engagement on Saturday, 16 January 2027, at Hotel Lazeez, Hisar.">
 <meta property="og:title" content="Utkarsh &amp; Sakshi are getting engaged">
-<meta property="og:description" content="Saturday, 16 January 2027, Hisar. Tap the envelope to open your invitation.">
+<meta property="og:description" content="Utkarsh Punia and Sakshi Nain, Saturday, 16 January 2027, Hotel Lazeez, Hisar. Tap the envelope to open your invitation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karthikeya-eb.github.io/wedding-invite-utkarsh/">
 <meta property="og:image" content="https://karthikeya-eb.github.io/wedding-invite-utkarsh/share.jpg">
@@ -34,13 +34,14 @@
   --ew:min(92vw,calc(var(--bw)*1.1),calc(var(--h)*.72));      /* the envelope, 1000 x 800 */
   /* the lettering: text face and its optical size, then the embroidered names (widths in card units) */
   --face:Tiro,"Tiro Devanagari Hindi"; --fs:1; --slant:italic; --track:0;
-  --ut:60; --sa:55; --am:15; --utx:-3; --sax:3; --g0:2.5; --g1:-1; --g2:-3.5; --g3:3; --hi:62%; --so:560px; --ti:.84;
+  --ut:58; --sa:53.1; --am:12.5; --amx:-19; --utx:-6; --sax:-5; --g0:1.5; --g1:-10; --g2:-1.5; --g3:.5;
+  --pu:35.7; --na:32.5; --px:18; --nx:17; --p1:-3.6; --n1:-3.4; --hi:62%; --so:560px; --ti:.84;
 }
 @media(min-width:640px){:root{--h:95svh}}
-[data-type=handwritten]{--face:Laila; --fs:.9; --slant:normal; --ut:74; --sa:59; --am:10.5; --utx:-2; --sax:4; --g1:1; --g2:-1.5; --hi:66%; --so:600px; --ti:.9}
-[data-type=storybook]{--face:Martel; --fs:.87; --slant:normal; --ut:66; --sa:55.3; --am:12; --utx:0; --sax:0; --g0:4.5; --g1:3; --g2:3; --g3:5; --hi:56%; --so:540px; --ti:.84}
-[data-type=modern]{--face:Mukta; --fs:1; --slant:normal; --track:.01em; --ut:63; --sa:51.8; --am:9.5; --utx:0; --sax:0; --g0:4.5; --g1:3.5; --g2:3.5; --g3:5; --hi:48%; --so:500px; --ti:.8}
-[data-type=hindi]{--ut:47; --sa:43.4; --am:14; --utx:0; --sax:0; --g0:2; --g1:1.5; --g2:2; --g3:3.5; --hi:52%; --so:440px; --ti:.7}
+[data-type=handwritten]{--amx:-8; --face:Laila; --fs:.9; --slant:normal; --ut:71; --sa:56.7; --am:9; --utx:-3; --sax:-1; --g0:2; --g1:0; --g2:-1; --g3:2; --pu:33.1; --na:32.1; --px:18; --nx:18; --p1:-2.5; --n1:-3.5; --hi:66%; --so:600px; --ti:.9}
+[data-type=storybook]{--amx:0; --face:Martel; --fs:.87; --slant:normal; --ut:62; --sa:51.9; --am:9.5; --utx:0; --sax:0; --g0:4; --g1:2.5; --g2:2.5; --g3:4; --pu:27; --na:22.5; --px:0; --nx:0; --p1:.5; --n1:.5; --hi:56%; --so:540px; --ti:.84}
+[data-type=modern]{--amx:0; --face:Mukta; --fs:1; --slant:normal; --track:.01em; --ut:60; --sa:49.4; --am:8.5; --utx:0; --sax:0; --g0:4; --g1:2.5; --g2:2.5; --g3:4; --pu:25.9; --na:21.8; --px:0; --nx:0; --p1:.5; --n1:.5; --hi:48%; --so:500px; --ti:.8}
+[data-type=hindi]{--amx:0; --ut:73; --sa:53.2; --am:13; --utx:0; --sax:0; --g0:3; --g1:1.5; --g2:2; --g3:3.5; --hi:52%; --so:440px; --ti:.7}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--paper)}
@@ -58,16 +59,18 @@ a{color:var(--title)}
 .sealed .card{visibility:hidden}.sealed .opening .card{visibility:visible;will-change:transform,clip-path}
 .card>.lace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .words{position:absolute;inset:11.5% 8% 9%;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ganesh{width:calc(var(--u)*25);height:auto}
+.ganesh{width:calc(var(--u)*23);height:auto}
 .namah{font-size:calc(var(--u)*4.9);line-height:1.3;color:var(--title);margin-top:calc(var(--u)*1)}
 .with{font-style:var(--slant);font-size:max(14px,calc(var(--u)*4.1*var(--fs)));line-height:1.35;color:var(--soft);margin-top:calc(var(--u)*4)}
 .names{display:flex;flex-direction:column;align-items:center;width:100%;margin-top:calc(var(--u)*var(--g0))}
 .names img{height:auto;max-width:none}
 .names .a{width:calc(var(--u)*var(--ut));transform:translateX(calc(var(--u)*var(--utx)))}
-.names .amp{width:calc(var(--u)*var(--am));margin:calc(var(--u)*var(--g1)) 0 calc(var(--u)*var(--g2))}
+.names .p{width:calc(var(--u)*var(--pu));margin-top:calc(var(--u)*var(--p1));transform:translateX(calc(var(--u)*var(--px)))}
+.names .n{width:calc(var(--u)*var(--na));margin-top:calc(var(--u)*var(--n1));transform:translateX(calc(var(--u)*var(--nx)))}
+.names .amp{width:calc(var(--u)*var(--am));transform:translateX(calc(var(--u)*var(--amx)));margin:calc(var(--u)*var(--g1)) 0 calc(var(--u)*var(--g2))}
 .names .b{width:calc(var(--u)*var(--sa));transform:translateX(calc(var(--u)*var(--sax)))}
 .en{display:none;font-size:max(14px,calc(var(--u)*4.4));line-height:1.3;color:var(--soft)}
-[data-type=hindi] .en{display:block}
+[data-type=hindi] .en{display:block}[data-type=hindi] .p,[data-type=hindi] .n{display:none}      /* in Hindi each full name is one line */
 .engaged{font-size:max(17px,calc(var(--u)*5.4*var(--fs)));line-height:1.25;color:var(--title);margin-top:calc(var(--u)*var(--g3))}
 .when{font-size:max(15px,calc(var(--u)*4.3*var(--fs)));line-height:1.45;margin-top:calc(var(--u)*3)}
 
@@ -114,7 +117,7 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
 .place div{position:absolute;inset:18% 14% 16%;display:grid;align-content:center;justify-items:center;gap:4px}
 .place div img{width:var(--hi);height:auto}
 .place p{font-size:calc(var(--fs)*clamp(1.05rem,4.6vw,1.35rem));line-height:1.3}
-.venue{max-width:30ch;text-wrap:balance}.venue b{display:block;font-weight:400;font-size:calc(1.35rem*var(--fs));line-height:1.3;color:var(--title)}
+.venue{max-width:38ch;text-wrap:balance}.venue span{display:block}.venue b{display:block;font-weight:400;font-size:calc(1.35rem*var(--fs));line-height:1.3;color:var(--title)}
 .end{background:var(--wine);color:#fdeef0;padding-bottom:96px}
 .end p{font-size:calc(var(--fs)*clamp(1.1rem,4.6vw,1.35rem));text-wrap:balance}
 .end img{width:min(100%,var(--so));height:auto}
@@ -158,13 +161,13 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
         <img class="ganesh" src="assets/ganesh.webp" width="520" height="542" alt="Shri Ganesh">
         <p class="namah" lang="hi">॥ श्री गणेशाय नमः ॥</p>
         <p class="with">Together with their families</p>
-        <h1 class="names">
-          <img class="a sew" data-type-art="utkarsh" alt="Utkarsh"><span class="en up" style="--d:.8s" aria-hidden="true">Utkarsh</span>
-          <img class="amp up" style="--d:.9s" data-type-art="amp" alt="and">
-          <img class="b sew" style="--d:1.1s" data-type-art="sakshi" alt="Sakshi"><span class="en up" style="--d:1.9s" aria-hidden="true">Sakshi</span>
+        <h1 class="names" aria-label="Utkarsh Punia and Sakshi Nain">
+          <img class="a sew" data-type-art="utkarsh" alt="Utkarsh"><img class="p sew" style="--d:.6s" data-type-art="punia" alt="Punia"><span class="en up" style="--d:.8s" aria-hidden="true">Utkarsh Punia</span>
+          <img class="amp up" style="--d:1.1s" data-type-art="amp" alt="and">
+          <img class="b sew" style="--d:1.3s" data-type-art="sakshi" alt="Sakshi"><img class="n sew" style="--d:1.9s" data-type-art="nain" alt="Nain"><span class="en up" style="--d:2.1s" aria-hidden="true">Sakshi Nain</span>
         </h1>
-        <p class="engaged up" style="--d:2s">are getting engaged</p>
-        <p class="when up" style="--d:2.25s">Saturday, 16 January 2027<br>Hisar, Haryana</p>
+        <p class="engaged up" style="--d:2.5s">are getting engaged</p>
+        <p class="when up" style="--d:2.75s">Saturday, 16 January 2027<br><span id="place">Hisar, Haryana</span></p>
       </div>
     </div>
     <button class="env front" id="front" type="button" aria-label="Open the invitation"><img src="assets/env-pocket.webp" width="1080" height="864" alt=""><img class="flap" id="flap" src="assets/env-flap.webp" width="1080" height="726" alt=""></button>
@@ -214,10 +217,11 @@ section{position:relative;padding:clamp(72px,14vw,112px) 24px;display:grid;justi
 /* ===== Fill these in when they're decided. The page updates itself. ===== */
 const EVENT = {
   date: '2027-01-16',
-  time: '',        // 24-hour start time, e.g. '19:00'
-  venue: '',       // e.g. 'Name of the banquet hall'
-  address: '',     // e.g. 'Street, Hisar, Haryana'
-  map: '',         // Google Maps link to the venue
+  time: '19:00',   // 24-hour start time
+  timeFinal: false, // false adds "(to be confirmed)" and keeps the time out of guests' calendars; set to true once it's decided
+  venue: 'Hotel Lazeez',
+  address: 'Rajgarh Road, Hisar, Haryana',
+  map: 'https://maps.app.goo.gl/qaVtdjeYbL8B1R1CA',   // Google Maps link to the venue
   whatsapp: '',    // RSVP number with country code, e.g. '919800000000'
   fonts: true      // shows the Fonts button; set to false once the lettering is chosen (and put it on <html data-type>)
 };
@@ -229,11 +233,11 @@ const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms)), rand = (a, b)
 let state = 'loading';
 /* the embroidered lettering in each style, with its picture sizes; "text" is the typeface used for everything that isn't embroidered */
 const TYPES = {
-  script:      { name: 'Script', text: 'Tiro', size: { utkarsh: [738, 293], sakshi: [676, 288], amp: [256, 238], d16: [356, 238], hisar: [635, 288], title: [1252, 223], signoff: [1252, 223] } },
-  handwritten: { name: 'Handwritten', text: 'Laila', size: { utkarsh: [986, 251], sakshi: [787, 245], amp: [166, 130], d16: [232, 145], hisar: [686, 226], title: [1434, 187], signoff: [1434, 187] } },
-  storybook:   { name: 'Storybook', text: 'Martel', size: { utkarsh: [795, 189], sakshi: [666, 189], amp: [153, 167], d16: [271, 226], hisar: [530, 167], title: [1240, 143], signoff: [1240, 143] } },
-  modern:      { name: 'Modern', text: 'Mukta', size: { utkarsh: [734, 194], sakshi: [604, 197], amp: [128, 151], d16: [258, 226], hisar: [462, 176], title: [1169, 150], signoff: [1169, 150] } },
-  hindi:       { name: 'Hindi', text: 'Tiro', size: { utkarsh: [587, 288], sakshi: [542, 289], amp: [226, 176], d16: [232, 222], hisar: [562, 272], title: [1096, 222], signoff: [1096, 222] } }
+  script:      { name: 'Script', text: 'Tiro', size: { utkarsh: [738, 293], sakshi: [676, 288], punia: [454, 203], nain: [414, 230], amp: [256, 238], d16: [356, 238], hisar: [635, 288], title: [1252, 223], signoff: [1252, 223] } },
+  handwritten: { name: 'Handwritten', text: 'Laila', size: { utkarsh: [986, 251], sakshi: [787, 245], punia: [460, 128], nain: [446, 158], amp: [166, 130], d16: [232, 145], hisar: [686, 226], title: [1434, 187], signoff: [1434, 187] } },
+  storybook:   { name: 'Storybook', text: 'Martel', size: { utkarsh: [795, 189], sakshi: [666, 189], punia: [346, 112], nain: [289, 112], amp: [153, 167], d16: [271, 226], hisar: [530, 167], title: [1240, 143], signoff: [1240, 143] } },
+  modern:      { name: 'Modern', text: 'Mukta', size: { utkarsh: [734, 194], sakshi: [604, 197], punia: [317, 118], nain: [267, 117], amp: [128, 151], d16: [258, 226], hisar: [462, 176], title: [1169, 150], signoff: [1169, 150] } },
+  hindi:       { name: 'Hindi', text: 'Tiro', size: { utkarsh: [1222, 292], sakshi: [891, 323], first: [587, 288], amp: [226, 176], d16: [232, 222], hisar: [562, 272], title: [1096, 222], signoff: [1096, 222] } }
 };
 let type = root.dataset.type;
 
@@ -244,15 +248,16 @@ const days = Math.round((Date.UTC(Y, M - 1, D) - Date.UTC(ist.getUTCFullYear(), 
 $('togo').textContent = days > 1 ? days + ' days to go' : days === 1 ? 'Tomorrow!' : days === 0 ? 'Today!' : 'Thank you for celebrating with us';
 const stamp = d => d.toISOString().replace(/[-:]|\.\d+/g, ''), pad = n => String(n).padStart(2, '0');
 const start = EVENT.time && new Date(`${EVENT.date}T${EVENT.time}:00+05:30`), next = new Date(Date.UTC(Y, M - 1, D + 1));
-const span = start ? stamp(start) + '/' + stamp(new Date(+start + 4 * 36e5)) : `${Y}${pad(M)}${pad(D)}/${next.getUTCFullYear()}${pad(next.getUTCMonth() + 1)}${pad(next.getUTCDate())}`;
+const span = start && EVENT.timeFinal ? stamp(start) + '/' + stamp(new Date(+start + 4 * 36e5)) : `${Y}${pad(M)}${pad(D)}/${next.getUTCFullYear()}${pad(next.getUTCMonth() + 1)}${pad(next.getUTCDate())}`;
 const where = [EVENT.venue, EVENT.address].filter(Boolean).join(', ') || 'Hisar, Haryana';
-$('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent("Utkarsh & Sakshi's engagement") + '&dates=' + span + '&location=' + encodeURIComponent(where);
+$('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Engagement of Utkarsh Punia & Sakshi Nain') + '&dates=' + span + '&location=' + encodeURIComponent(where);
 if (EVENT.venue || EVENT.time) {
   const v = $('venue'), name = document.createElement('b'); v.textContent = '';
   if (EVENT.venue) { name.textContent = EVENT.venue; v.append(name); }
-  const at = start && start.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }).toUpperCase() + ' onwards';
-  [EVENT.address, at].filter(Boolean).forEach((line, i) => { if (i) v.append(document.createElement('br')); v.append(line); });
+  const at = start && start.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }).toUpperCase().replace(':00', '') + ' onwards' + (EVENT.timeFinal ? '' : ' (to be confirmed)');
+  for (const line of [EVENT.address, at].filter(Boolean)) { const row = document.createElement('span'); row.textContent = line; v.append(row); }
 }
+if (EVENT.venue) $('place').textContent = EVENT.venue + ', Hisar';
 if (EVENT.map) { $('map').href = EVENT.map; $('map').hidden = false; }
 if (EVENT.whatsapp) { $('rsvp').href = 'https://wa.me/' + EVENT.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent("We'll be there for Utkarsh & Sakshi's engagement!"); $('rsvp').hidden = false; }
 
@@ -325,24 +330,25 @@ const within = (ms, job) => Promise.race([job, new Promise(r => setTimeout(r, ms
 const fetched = src => new Promise(r => { const p = new Image(); p.onload = p.onerror = () => r(p); p.src = src; });
 const arts = [...document.querySelectorAll('[data-type-art]')], from = (n, k) => `assets/type/${n}/${k}.webp`;
 const early = arts.filter(p => p.closest('.hero')), still = [...hero.querySelectorAll('img:not([data-type-art])')];
+const has = n => p => TYPES[n].size[p.dataset.typeArt], shortName = n => TYPES[n].size.first ? 'first' : 'utkarsh';
 let latest = 0;
 async function wear(n) {
   const turnNo = ++latest, pick = types.querySelector(`[data-pick=${n}]`), first = state === 'loading';
   pick.setAttribute('aria-busy', true);
   const change = async () => {
     type = root.dataset.type = n;
-    arts.forEach(p => { const k = p.dataset.typeArt; [p.width, p.height] = TYPES[n].size[k]; p.src = from(n, k); });
+    arts.forEach(p => { const k = p.dataset.typeArt, z = TYPES[n].size[k]; if (z) { [p.width, p.height] = z; p.src = from(n, k); } });
     for (const q of types.children) q.setAttribute('aria-pressed', q.dataset.pick === n);
-    await within(1200, Promise.all(early.map(p => p.decode().catch(() => {}))));
+    await within(1200, Promise.all(early.filter(has(n)).map(p => p.decode().catch(() => {}))));
   };
-  await within(15000, Promise.all([...early.map(p => fetched(from(n, p.dataset.typeArt))), within(3000, document.fonts.load(`17px ${TYPES[n].text}`, 'aश्री').catch(() => {})), ...(first ? still.map(p => fetched(p.src)) : [])]));
+  await within(15000, Promise.all([...early.filter(has(n)).map(p => fetched(from(n, p.dataset.typeArt))), within(3000, document.fonts.load(`17px ${TYPES[n].text}`, 'aश्री').catch(() => {})), ...(first ? still.map(p => fetched(p.src)) : [])]));
   pick.removeAttribute('aria-busy'); if (turnNo !== latest) return;
   if (!first && !calm && document.startViewTransition) await document.startViewTransition(change).updateCallbackDone.catch(() => {}); else await change();
 }
-types.innerHTML = Object.entries(TYPES).map(([k, t]) => `<button type="button" data-pick="${k}"><img width="${t.size.utkarsh[0]}" height="${t.size.utkarsh[1]}" alt=""><span>${t.name}</span></button>`).join('');
+types.innerHTML = Object.entries(TYPES).map(([k, t]) => `<button type="button" data-pick="${k}"><img width="${t.size[shortName(k)][0]}" height="${t.size[shortName(k)][1]}" alt=""><span>${t.name}</span></button>`).join('');
 function choosing(on) {
   const before = hero.offsetHeight;
-  if (on) for (const q of types.children) q.firstElementChild.src = from(q.dataset.pick, 'utkarsh');
+  if (on) for (const q of types.children) q.firstElementChild.src = from(q.dataset.pick, shortName(q.dataset.pick));
   root.classList.toggle('choosing', on); root.classList.toggle('fit', on && scrollY < 40);       // at the top, the envelope makes room for the choices
   if (scrollY >= 40) scrollBy({ top: hero.offsetHeight - before, behavior: 'instant' });
   swap.setAttribute('aria-expanded', on); swap.lastElementChild.textContent = on ? 'Done' : 'Fonts';
