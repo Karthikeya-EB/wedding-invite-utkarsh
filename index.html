@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sakshi &amp; Utkarsh's engagement</title>
-<meta name="claude:search" content="An animated engagement invitation for Sakshi and Utkarsh, 16 January 2027 in Hisar. A dark green paper envelope, pressed with peonies or dahlias and closed with a wax seal, opens to one embroidered card: a cusped arch with jasmine, lanterns, pavilions and a lake palace, in ivory and gold. Also known as a digital engagement card, sagai invite or e-invite.">
+<meta name="claude:search" content="An animated engagement invitation for Sakshi and Utkarsh, 16 January 2027 in Hisar. A dark green paper envelope, pressed with dahlias and closed with a wax seal, opens to one embroidered card: a cusped arch hung with dahlias, lanterns, pavilions and a lake palace, in ivory and gold. Also known as a digital engagement card, sagai invite or e-invite.">
 <meta name="description" content="Together with their families, Sakshi and Utkarsh invite you to their engagement on Saturday, 16 January 2027, at Hotel Lazeez, Hisar.">
 <meta property="og:title" content="Sakshi &amp; Utkarsh are getting engaged">
 <meta property="og:description" content="Saturday, 16 January 2027, Hotel Lazeez, Hisar. Tap to open your invitation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karthikeya-eb.github.io/wedding-invite-utkarsh/">
-<meta property="og:image" content="https://karthikeya-eb.github.io/wedding-invite-utkarsh/share.jpg?6">
+<meta property="og:image" content="https://karthikeya-eb.github.io/wedding-invite-utkarsh/share.jpg?7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -83,13 +83,6 @@ a{color:var(--title)}
 .line.above img{width:calc(var(--ew)*.74);height:calc(var(--ew)*.14);object-fit:contain;object-position:50% 100%}
 .line.above::before{content:"";position:absolute;z-index:-1;inset:-34% calc(50% - var(--ew)*.56);background:radial-gradient(closest-side,var(--cloth) 70%,var(--clear))}      /* a quiet patch of cloth behind the names */
 .line.below{top:calc(50% + var(--ew)*.44 + max(20px,var(--ew)*.075));font-size:1.16rem;line-height:1.35;color:var(--title)}
-/* choosing the flowers; goes away once they are settled */
-.pick{position:absolute;z-index:4;left:50%;bottom:max(14px,3.4svh);transform:translateX(-50%);display:flex;padding:5px;border-radius:999px;background:var(--paper);box-shadow:0 3px 10px rgba(var(--cast),.35);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;cursor:default}
-.sealed-up .pick{opacity:1;visibility:visible}
-.pick button{min-width:98px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--title);font:inherit;font-size:1rem;line-height:1.2;cursor:pointer;transition:background .25s,color .25s}
-.pick button[aria-pressed=true]{background:var(--title);color:var(--paper)}
-@media(max-height:560px){.pick{bottom:6px}}
-@media(max-height:480px){.pick{bottom:14px;left:auto;right:14px;transform:none}}
 .done .env{visibility:hidden}
 .hero:not(.ready) .line.below{opacity:1;animation:late .5s 1s backwards}      /* only a slow connection ever sees "One moment" */
 @keyframes late{from{opacity:0}}
@@ -111,7 +104,7 @@ a{color:var(--title)}
     <div class="line above"><img src="assets/title.webp" alt="Sakshi and Utkarsh"></div>
     <div class="env behind" id="behind"><img src="assets/green-lining.webp" alt=""><img class="inside" id="inside" src="assets/green-inside.webp" alt=""></div>
     <div class="card" id="card">
-      <img class="lace" src="assets/card.webp" alt="">
+      <img class="lace" src="assets/dahlia-card.webp" alt="">
       <div class="words">
         <p class="call"><span class="up">Together with our families</span><span class="up">we cordially invite you to the</span><img class="sew" src="assets/engagement.webp" alt="Engagement"><span class="up" style="--d:1s">of</span></p>
         <h1 class="names" aria-label="Sakshi and Utkarsh">
@@ -132,9 +125,8 @@ a{color:var(--title)}
       </div>
       <button class="again up" id="again" type="button" aria-label="Seal the envelope again" title="Seal the envelope again" style="--d:3s" inert><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4 9.2M4 4.4v4.8h4.8"/></svg></button>
     </div>
-    <button class="env front" id="front" type="button" aria-label="Open the invitation"><img id="pocket" src="assets/peony-pocket.webp" alt=""><img class="flap" id="flap" src="assets/peony-flap.webp" alt=""></button>
+    <button class="env front" id="front" type="button" aria-label="Open the invitation"><img src="assets/dahlia-pocket.webp" alt=""><img class="flap" id="flap" src="assets/dahlia-flap.webp" alt=""></button>
     <p class="line below" id="hint">One moment</p>
-    <div class="pick" id="pick" role="group" aria-label="Flowers on the envelope"><button type="button" value="peony" aria-pressed="true">Peonies</button><button type="button" value="dahlia" aria-pressed="false">Dahlias</button></div>
   </div>
 
 </main>
@@ -233,26 +225,12 @@ function seal() {
 }
 hero.addEventListener('click', open); $('again').addEventListener('click', e => { e.stopPropagation(); seal(); }); addEventListener('resize', size); size();
 
-/* ---------- the flowers on the envelope: peonies, or dahlias with #dahlias in the link ---------- */
-const FLOWERS = { peony: '', dahlia: '#dahlias' }, art = f => [`assets/${f}-pocket.webp`, `assets/${f}-flap.webp`];
-let flowers = 'peony';
-const fetched = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; }).then(() => {});
-function wear(f) { flowers = f; [$('pocket').src, flap.src] = art(f); for (const b of $('pick').children) b.setAttribute('aria-pressed', b.value === f); }
-$('pick').addEventListener('click', async e => {
-  e.stopPropagation(); const f = e.target.value; if (!f || f === flowers) return; flowers = f;
-  for (const b of $('pick').children) b.setAttribute('aria-pressed', b.value === f);
-  await Promise.all(art(f).map(fetched)); if (flowers === f && state === 'sealed') wear(f);      // both pictures change together
-  try { history.replaceState(null, '', FLOWERS[flowers] || location.pathname + location.search); } catch {}
-});
-if (location.hash === FLOWERS.dahlia) wear('dahlia');
-
 /* ---------- ready once the pictures and the typeface have arrived ---------- */
 const within = (ms, job) => Promise.race([job, new Promise(r => setTimeout(r, ms))]);   // a slow file never locks the invitation
 const pictures = [...hero.querySelectorAll('img')].map(p => (p.complete ? Promise.resolve() : new Promise(r => { p.onload = p.onerror = r; })).then(() => within(400, p.decode().catch(() => {}))));      // a new Chrome tab can sit on decode() for many seconds, so it only gets a moment
 const type = within(3000, Promise.all([document.fonts.load('17px Lora'), document.fonts.load('italic 17px Lora')]).catch(() => {}));
 within(15000, Promise.all([type, ...pictures])).then(() => {
   requestAnimationFrame(loop); hero.classList.add('ready', 'sealed-up'); $('hint').textContent = 'Tap the envelope to open'; state = 'sealed';
-  art(flowers === 'peony' ? 'dahlia' : 'peony').forEach(fetched);      // the other one, so that changing is instant
 });
 }
 </script>
