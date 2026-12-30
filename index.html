@@ -227,7 +227,7 @@ hero.addEventListener('click', open); $('again').addEventListener('click', e => 
 
 /* ---------- ready once the pictures and the typeface have arrived ---------- */
 const within = (ms, job) => Promise.race([job, new Promise(r => setTimeout(r, ms))]);   // a slow file never locks the invitation
-const pictures = [...hero.querySelectorAll('img')].map(p => p.decode().catch(() => {}));
+const pictures = [...hero.querySelectorAll('img')].map(p => (p.complete ? Promise.resolve() : new Promise(r => { p.onload = p.onerror = r; })).then(() => within(400, p.decode().catch(() => {}))));      // a new Chrome tab can sit on decode() for many seconds, so it only gets a moment
 const type = within(3000, Promise.all([document.fonts.load('17px Lora'), document.fonts.load('italic 17px Lora')]).catch(() => {}));
 within(15000, Promise.all([type, ...pictures])).then(() => {
   requestAnimationFrame(loop); hero.classList.add('ready', 'sealed-up'); $('hint').textContent = 'Tap the envelope to open'; state = 'sealed';
