@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sakshi &amp; Utkarsh's engagement</title>
-<meta name="claude:search" content="An animated engagement invitation for Sakshi and Utkarsh, 16 January 2027 in Hisar. A dark green paper envelope pressed with dahlias, or a charcoal one with the dahlias in pink, peach and yellow, closed with a wax seal, opens to one embroidered card: a cusped arch hung with dahlias, lanterns, pavilions and a lake palace, in ivory and gold or in pink and peach. Also known as a digital engagement card, sagai invite or e-invite.">
+<meta name="claude:search" content="An animated engagement invitation for Sakshi and Utkarsh, 16 January 2027 in Hisar. A dark green paper envelope pressed with dahlias, or a charcoal or rose one with the dahlias in pink, peach and yellow, closed with a wax seal, opens to one embroidered card: a cusped arch hung with dahlias, lanterns, pavilions and a lake palace, in ivory and gold or in pink and peach. Also known as a digital engagement card, sagai invite or e-invite.">
 <meta name="description" content="Together with their families, Sakshi and Utkarsh invite you to their engagement on Saturday, 16 January 2027, at Hotel Lazeez, Hisar.">
 <meta property="og:title" content="Sakshi &amp; Utkarsh are getting engaged">
 <meta property="og:description" content="Saturday, 16 January 2027, Hotel Lazeez, Hisar. Tap to open your invitation.">
@@ -135,7 +135,7 @@ a{color:var(--title)}
     </div>
     <button class="env front" id="front" type="button" aria-label="Open the invitation"><img src="assets/green/pocket.webp" alt=""><img class="flap" id="flap" src="assets/green/flap.webp" alt=""></button>
     <p class="line below" id="hint">One moment</p>
-    <div class="pick" id="pick" role="group" aria-label="Colours"><button type="button" value="green" aria-pressed="true">Green &amp; ivory</button><button type="button" value="pink" aria-pressed="false">Pink &amp; peach</button></div>
+    <div class="pick" id="pick" role="group" aria-label="Colour of the envelope"><button type="button" value="green" aria-pressed="true">Green</button><button type="button" value="pink" aria-pressed="false">Charcoal</button><button type="button" value="rose" aria-pressed="false">Rose</button></div>
   </div>
 
 </main>
@@ -235,20 +235,21 @@ function seal() {
 }
 hero.addEventListener('click', open); $('again').addEventListener('click', e => { e.stopPropagation(); seal(); }); addEventListener('resize', size); size();
 
-/* ---------- the colours: green, or pink with #pink in the link ---------- */
+/* ---------- the colours: green, or charcoal and pink with #pink in the link, or rose with #rose ---------- */
+const LOOKS = ['green', 'pink', 'rose'], ROSE = ['pocket.webp', 'flap.webp', 'inside.webp'];      // rose has its own envelope and shares the rest with pink
 let look = 'green', worn = 'green';
-const art = [...hero.querySelectorAll('img')], file = (p, l) => p.getAttribute('src').replace(/assets\/\w+/, 'assets/' + l);
+const art = [...hero.querySelectorAll('img')], file = (p, l) => { const n = p.getAttribute('src').split('/').pop(); return `assets/${l === 'rose' && !ROSE.includes(n) ? 'pink' : l}/${n}`; };
 const fetched = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; }).then(() => {});
 const press = () => { for (const b of $('pick').children) b.setAttribute('aria-pressed', b.value === look); };
-const others = l => Promise.all([...art.map(p => file(p, l)), `assets/${l}/tile.webp`].map(fetched));
-function wear(l) { look = worn = l; for (const p of art) p.src = file(p, l); document.documentElement.classList.toggle('pink', l === 'pink'); document.querySelector('meta[name=theme-color]').content = l === 'pink' ? '#f8dfce' : '#e3d3bf'; SPRITE = stamps(l); press(); }
+const others = l => Promise.all([...art.map(p => file(p, l)), `assets/${l === 'green' ? l : 'pink'}/tile.webp`].map(fetched));
+function wear(l) { look = worn = l; for (const p of art) p.src = file(p, l); document.documentElement.classList.toggle('pink', l !== 'green'); document.querySelector('meta[name=theme-color]').content = l === 'green' ? '#e3d3bf' : '#f8dfce'; SPRITE = stamps(l === 'green' ? l : 'pink'); press(); }
 $('pick').addEventListener('click', async e => {
   e.stopPropagation(); const l = e.target.value; if (!l || l === look) return; look = l; press();
   await others(l); if (look !== l || worn === l) return;
   if (state !== 'sealed') { look = worn; press(); return; }      // opened before the pictures came: keep the colours it opened with
-  wear(l); try { history.replaceState(null, '', l === 'pink' ? '#pink' : location.pathname + location.search); } catch {}
+  wear(l); try { history.replaceState(null, '', l !== 'green' ? '#' + l : location.pathname + location.search); } catch {}
 });
-if (location.hash === '#pink') wear('pink');
+if (LOOKS.slice(1).includes(location.hash.slice(1))) wear(location.hash.slice(1));
 
 /* ---------- ready once the pictures and the typeface have arrived ---------- */
 const within = (ms, job) => Promise.race([job, new Promise(r => setTimeout(r, ms))]);   // a slow file never locks the invitation
@@ -256,7 +257,7 @@ const pictures = [...hero.querySelectorAll('img')].map(p => (p.complete ? Promis
 const type = within(3000, Promise.all([document.fonts.load('17px Lora'), document.fonts.load('italic 17px Lora')]).catch(() => {}));
 within(15000, Promise.all([type, ...pictures])).then(() => {
   requestAnimationFrame(loop); hero.classList.add('ready', 'sealed-up'); $('hint').textContent = 'Tap the envelope to open'; state = 'sealed';
-  others(look === 'green' ? 'pink' : 'green');      // the other colours, so that changing is instant
+  LOOKS.filter(l => l !== look).forEach(others);      // the other colours, so that changing is instant
 });
 }
 </script>
