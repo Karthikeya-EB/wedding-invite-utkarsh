@@ -4,34 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sakshi &amp; Utkarsh's engagement</title>
-<meta name="claude:search" content="An animated engagement invitation for Sakshi and Utkarsh, 16 January 2027 in Hisar. An olive paper envelope, pressed with lilies and closed with a wax seal, opens to one embroidered card: a cusped arch with jasmine, lanterns, pavilions and a lake palace, in ivory and gold. Also known as a digital engagement card, sagai invite or e-invite.">
+<meta name="claude:search" content="An animated engagement invitation for Sakshi and Utkarsh, 16 January 2027 in Hisar. An embroidered envelope opens to one card: a cusped arch with jasmine, lanterns, pavilions and a lake palace, in ivory and gold. Also known as a digital engagement card, sagai invite or e-invite.">
 <meta name="description" content="Together with their families, Sakshi and Utkarsh invite you to their engagement on Saturday, 16 January 2027, at Hotel Lazeez, Hisar.">
 <meta property="og:title" content="Sakshi &amp; Utkarsh are getting engaged">
 <meta property="og:description" content="Saturday, 16 January 2027, Hotel Lazeez, Hisar. Tap to open your invitation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karthikeya-eb.github.io/wedding-invite-utkarsh/">
-<meta property="og:image" content="https://karthikeya-eb.github.io/wedding-invite-utkarsh/share.jpg?3">
+<meta property="og:image" content="https://karthikeya-eb.github.io/wedding-invite-utkarsh/share.jpg?2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#2f2d1b">
+<meta name="theme-color" content="#e3d3bf">
 <style>
 @font-face{font-family:Lora;src:url(assets/lora.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Lora;font-style:italic;src:url(assets/lora-italic.woff2) format("woff2");font-display:swap}
 :root{
   color-scheme:light;
-  --paper:#efe3d3; --cloth:#e3d3bf; --clear:rgba(227,211,191,0); --dash:#b8986b; --title:#4c4026; --ink:#594d35; --soft:#63573f; --cast:86,66,36;      /* cream, sand, bronze */
-  --sheet:#2f2d1b; --foil:#ead9b4;      /* the envelope: olive paper, gold foil */
+  --paper:#efe3d3; --cloth:#e3d3bf; --clear:rgba(227,211,191,0); --dash:#b8986b; --title:#4c4026; --ink:#594d35; --soft:#63573f; --cast:86,66,36;      /* cream, sand, bronze and olive */
   --h:100svh;
   --bw:min(100vw,calc(var(--h)*.6)); --bh:min(var(--h),calc(100vw/.49)); --u:min(calc(var(--bw)/100),calc(var(--bh)/182));
-  --pw:min(100vw,calc(var(--h)*.75)); --sw:max(var(--pw),calc(var(--h)*.5)); --s:calc(var(--sw)/1000);      /* the envelope fills a phone; its artwork is a 1000 x 2000 stage that shows its middle */
+  --ew:min(92vw,calc(var(--bw)*1.1),calc(var(--h)*.72));      /* the envelope, 1000 x 800 */
 }
-@media(min-width:640px){:root{--h:95svh;--pw:var(--bw)}}
+@media(min-width:640px){:root{--h:95svh}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--cloth)}
-@media(max-width:639px){html:has(.sealed){background:var(--sheet)}.sealed .hero:not(.opening){background:var(--sheet)}}
 body{margin:0;color:var(--ink);font:17px/1.6 Lora,Georgia,serif;font-synthesis:none;overflow-x:clip;-webkit-text-size-adjust:100%}
 body{overflow:hidden;height:100svh}
 img{display:block;max-width:100%}
@@ -42,8 +40,8 @@ a{color:var(--title)}
 /* ---------- first screen: the card, and the envelope it comes in ---------- */
 .hero{position:relative;height:100svh;display:grid;place-items:center;overflow:clip;background:var(--cloth) url(assets/tile.webp) 50% 50%/130px}
 .sealed .hero{cursor:pointer}
-.card{position:relative;z-index:2;width:var(--bw);height:var(--bh);background:var(--paper);text-align:center;box-shadow:0 14px 44px rgba(var(--cast),.22)}
-.sealed .card{visibility:hidden}.sealed .opening .card{visibility:visible;will-change:transform}
+.card{position:relative;z-index:2;width:var(--bw);height:var(--bh);background:var(--paper);text-align:center;box-shadow:0 14px 44px rgba(var(--cast),.22);transform-origin:50% 0}
+.sealed .card{visibility:hidden}.sealed .opening .card{visibility:visible;will-change:transform,clip-path}
 .card>.lace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* the whole invitation: everything a guest needs, on one card */
 .words{position:absolute;inset:13% 8% 21.4%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;font-size:max(13px,calc(var(--u)*3.98));line-height:1.38}
@@ -56,7 +54,7 @@ a{color:var(--title)}
 .names i{display:flex;align-items:center;gap:calc(var(--u)*3);margin:calc(var(--u)*.2) 0 calc(var(--u)*2.2)}
 .names i::before,.names i::after{content:"";width:calc(var(--u)*15);height:1px;background:var(--dash)}
 .names i img{width:calc(var(--u)*13.5);height:calc(var(--u)*8)}
-.words .when{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:calc(var(--bw)*.8)}
+.words .when{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:calc(var(--u)*80)}
 .when span{display:block}.when small{display:block;font-size:max(10px,.76em);font-style:italic;color:var(--soft);line-height:1.2;white-space:nowrap}
 .when .day{padding:0 calc(var(--u)*3);border:solid var(--dash);border-width:0 1px}
 .when .day img{width:calc(var(--u)*17);height:calc(var(--u)*10.5);margin:0 auto calc(var(--u)*1)}
@@ -69,25 +67,24 @@ a{color:var(--title)}
 .again:focus-visible{outline:2px solid var(--title);outline-offset:3px}
 @media(max-height:480px){.words .when{width:calc(var(--u)*86);font-size:.92em;white-space:nowrap}.words .when .day{padding:0 calc(var(--u)*2)}.words{inset:16.5% 6% 21.4%;font-size:9.7px;line-height:1.24}.call img{height:calc(var(--u)*21);margin:0 0 calc(var(--u)*-2)}.names b{font-size:calc(var(--u)*7.4)}.names i{margin:0}.names i img{height:calc(var(--u)*6.5)}.when small{font-size:8.5px;white-space:normal}.btn{min-height:28px;font-size:10.7px;padding:0 10px;outline-offset:-3px}.links{bottom:1.4%;gap:6px}.again{position:fixed;left:auto;right:4px;top:8px;margin:0}}      /* a phone turned sideways */
 
-.env{position:absolute;left:50%;top:50%;width:var(--pw);height:var(--h);margin:calc(var(--h)*-.5) 0 0 calc(var(--pw)*-.5);padding:0;border:0;background:none;opacity:0;transition:opacity .7s}
+.env{position:absolute;left:50%;top:calc(50% - var(--ew)*.36);width:var(--ew);height:calc(var(--ew)*.8);margin-left:calc(var(--ew)*-.5);padding:0;border:0;background:none;opacity:0;transition:opacity .7s;--deep:calc(var(--ew)*3.4)}
 .ready .env{opacity:1}
-.behind{z-index:1;background:linear-gradient(#5b4a2a,#9a7f4e 46%,#7d663c);box-shadow:0 10px 24px rgba(var(--cast),.35),0 30px 70px rgba(var(--cast),.45)}      /* the lining: old gold */
+.env img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none}
+.behind{z-index:1}.behind::before{content:"";position:absolute;inset:1%;border-radius:12px;box-shadow:0 5px 10px rgba(var(--cast),.32),0 26px 54px rgba(var(--cast),.46)}
+.env .inside{top:auto;bottom:100%;transform-origin:50% 100%;visibility:hidden}
 .front{z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit}
-.front:focus-visible{outline:2px solid var(--foil);outline-offset:-9px}
-.pane{position:absolute;inset:0;overflow:hidden}
-@media(min-width:640px){.env,.pane{border-radius:8px}}
-.env img{position:absolute;max-width:none;left:50%}
-.stage{width:var(--sw);top:50%;margin:calc(var(--sw)*-1) 0 0 calc(var(--sw)*-.5)}
-.seal{width:calc(var(--s)*420);top:50%;margin:calc(var(--s)*-210) 0 0 calc(var(--s)*-210)}
-.to{width:calc(var(--s)*556);top:min(calc(50% + var(--s)*492),calc(100% - 114px));margin-left:calc(var(--s)*-278)}
-.tap{position:absolute;left:0;right:0;top:min(calc(50% + var(--s)*668),calc(100% - 48px));text-align:center;font-size:max(12px,calc(var(--s)*42));line-height:1.35;color:var(--foil)}
+.front:focus-visible{outline-offset:6px}
 .flap{transform-origin:50% 0}
-.ready.sealed-up .seal{animation:breathe 4.6s 1.8s infinite}      /* the seal is what you press */
-@keyframes breathe{0%,60%,100%{transform:none}76%{transform:scale(1.045)}}
+.ready.sealed-up .flap{animation:peek 5.2s 1.6s infinite}      /* the flap lifts a little: it opens */
+@keyframes peek{0%,68%,100%{transform:perspective(var(--deep)) rotateX(0)}80%{transform:perspective(var(--deep)) rotateX(17deg)}}
+.line{position:absolute;left:0;right:0;z-index:1;display:grid;justify-items:center;text-align:center;opacity:0;transition:opacity .7s;pointer-events:none}
+.ready .line{opacity:1}.opening .line,.done .line{opacity:0;transition-duration:.3s}
+.line.above{bottom:calc(50% + var(--ew)*.36 + max(18px,var(--ew)*.075))}
+.line.above img{width:calc(var(--ew)*.74);height:calc(var(--ew)*.14);object-fit:contain;object-position:50% 100%}
+.line.above::before{content:"";position:absolute;z-index:-1;inset:-34% calc(50% - var(--ew)*.56);background:radial-gradient(closest-side,var(--cloth) 70%,var(--clear))}      /* a quiet patch of cloth behind the names */
+.line.below{top:calc(50% + var(--ew)*.44 + max(20px,var(--ew)*.075));font-size:1.16rem;line-height:1.35;color:var(--title)}
 .done .env{visibility:hidden}
-.wait{position:absolute;inset:auto 0 46%;text-align:center;font-size:1.16rem;line-height:1.35;color:var(--title);animation:late .5s 1s backwards}      /* only a slow connection ever sees this */
-.ready .wait{display:none}
-@media(max-width:639px){.wait{color:var(--foil)}}
+.hero:not(.ready) .line.below{opacity:1;animation:late .5s 1s backwards}      /* only a slow connection ever sees "One moment" */
 @keyframes late{from{opacity:0}}
 
 #petals{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
@@ -104,7 +101,8 @@ a{color:var(--title)}
 
 <main>
   <div class="hero" id="hero">
-    <div class="env behind" id="behind"></div>
+    <div class="line above"><img src="assets/title.webp" alt="Sakshi and Utkarsh"></div>
+    <div class="env behind" id="behind"><img src="assets/env-lining.webp" alt=""><img class="inside" id="inside" src="assets/env-inside.webp" alt=""></div>
     <div class="card" id="card">
       <img class="lace" src="assets/card.webp" alt="">
       <div class="words">
@@ -127,11 +125,8 @@ a{color:var(--title)}
       </div>
       <button class="again up" id="again" type="button" aria-label="Seal the envelope again" title="Seal the envelope again" style="--d:3s" inert><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4 9.2M4 4.4v4.8h4.8"/></svg></button>
     </div>
-    <button class="env front" id="front" type="button" aria-label="Sakshi and Utkarsh. Tap to open the invitation">
-      <span class="pane"><img class="stage" src="assets/env-pocket.webp" alt=""><img class="to" src="assets/env-names.webp" alt=""><span class="tap">Tap to open</span></span>
-      <span class="pane flap" id="flap"><img class="stage" src="assets/env-flap.webp" alt=""><img class="seal" id="seal" src="assets/env-seal.webp" alt=""></span>
-    </button>
-    <p class="wait">One moment</p>
+    <button class="env front" id="front" type="button" aria-label="Open the invitation"><img src="assets/env-pocket.webp" alt=""><img class="flap" id="flap" src="assets/env-flap.webp" alt=""></button>
+    <p class="line below" id="hint">One moment</p>
   </div>
 
 </main>
@@ -149,7 +144,7 @@ const EVENT = {
 };
 {
 const $ = id => document.getElementById(id), body = document.body;
-const hero = $('hero'), card = $('card'), front = $('front'), behind = $('behind'), flap = $('flap'), press = $('seal');
+const hero = $('hero'), card = $('card'), front = $('front'), behind = $('behind'), flap = $('flap'), inside = $('inside');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms)), rand = (a, b) => a + Math.random() * (b - a);
 let state = 'loading';
@@ -170,9 +165,9 @@ const PETALS = [['#8a683c', '#b08a52'], ['#6f5c3c', '#957444'], ['#68623f', '#8b
 const pc = $('petals'), px = pc.getContext('2d'); let P = [], VW = 0, VH = 0;
 const SPRITE = PETALS.map(([tip, base]) => {      // each petal is drawn once, then stamped
   const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 96; g.translate(48, 48); g.scale(2, 2);
-  const edge = new Path2D('M1 22C-8 14 -13 2 -10 -9C-8 -16 -3 -20 1 -23C5 -18 11 -11 11 -2C11 8 7 16 1 22Z');
+  const edge = new Path2D('M1 21C-9 17 -18 5 -17 -7C-16 -17 -9 -20 -3 -18.5C1 -17.5 3 -20.5 8 -19C16 -17 18 -8 16 0C14 10 8 18 1 21Z');
   const f = g.createLinearGradient(-8, -18, 8, 20); f.addColorStop(0, tip); f.addColorStop(.55, tip); f.addColorStop(1, base); g.fillStyle = f; g.fill(edge);
-  g.save(); g.clip(edge); g.strokeStyle = base; g.globalAlpha = .55; g.lineWidth = 1; g.beginPath(); for (const x of [-7, -3.5, 0, 3.5, 7]) { g.moveTo(0, 20); g.quadraticCurveTo(x * .9, 6, x, -9); } g.stroke(); g.restore();
+  g.save(); g.clip(edge); g.strokeStyle = base; g.globalAlpha = .55; g.lineWidth = 1; g.beginPath(); for (const x of [-10, -5, 0, 5, 10]) { g.moveTo(0, 20); g.quadraticCurveTo(x * .9, 6, x, -9); } g.stroke(); g.restore();
   g.strokeStyle = 'rgba(255,244,222,.75)'; g.lineWidth = 1.1; g.stroke(edge); return c;
 });
 function size() { const r = Math.min(2, devicePixelRatio || 1); VW = innerWidth; VH = innerHeight; pc.width = VW * r; pc.height = VH * r; px.setTransform(r, 0, 0, r, 0, 0); }
@@ -193,28 +188,39 @@ function loop(t) { if (P.length) drawPetals(t); last = t; requestAnimationFrame(
 
 /* ---------- opening and sealing ---------- */
 const turned = d => `perspective(${front.offsetWidth * 3.4}px) rotateX(${d}deg)`;
-async function openEnvelope() {
-  const away = hero.offsetHeight * 1.12, fall = { duration: 1500, delay: 760, easing: 'cubic-bezier(.62,0,.3,1)', fill: 'both' };
-  const out = card.animate([{ transform: 'scale(.93)' }, { transform: 'none' }], { duration: 1750, delay: 700, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'both' });
-  for (const x of [front, behind]) x.animate([{ transform: 'none' }, { transform: `translateY(${away}px)` }], fall);      // the envelope slides down and leaves the card standing
-  await press.animate([{ transform: 'none' }, { transform: 'scale(.95)', offset: .45 }, { transform: 'scale(1.03)' }], { duration: 240, easing: 'ease-out', fill: 'forwards' }).finished;
-  await flap.animate([{ transform: turned(0) }, { transform: turned(90) }], { duration: 640, easing: 'cubic-bezier(.55,0,.85,.65)', fill: 'forwards' }).finished;
-  flap.style.visibility = 'hidden';
-  for (let i = 0; i < 46; i++) petal(VW / 2 + rand(-.3, .3) * front.offsetWidth, VH * rand(.12, .42), rand(-9, 9), rand(-11, -2), rand(2, 3.4));
-  await wait(620); body.classList.add('shown'); for (let i = 0; i < 30; i++) petal(edgeX(), rand(-VH * .7, -20), 0, 1.5, rand(1.4, 2.4));
+function journey() {   // where the card and the envelope are at each moment, worked out for this screen
+  const e = { x: front.offsetLeft, y: front.offsetTop, w: front.offsetWidth, h: front.offsetHeight }, c = { y: card.offsetTop, w: card.offsetWidth, h: card.offsetHeight }, H = hero.offsetHeight;
+  const small = .9 * e.w / c.w, y0 = e.y + e.h * .05, y1 = Math.max(8, H * .03), drop = Math.max(0, H * .62 - e.y), away = H - e.y + e.w * .7;
+  const mix = (a, b, k) => a + (b - a) * k, ease = (t, a, b) => { const k = Math.min(1, Math.max(0, (t - a) / (b - a))); return k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; };
+  const N = 48, cards = [], envs = [];
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, rise = ease(t, 0, .6), leave = ease(t, .42, .92), grow = ease(t, .56, 1);
+    const top = mix(mix(y0, y1, rise), c.y, grow), scale = mix(small, 1, grow), down = mix(drop * rise, away, leave), foot = e.y + down + e.h * .93;
+    cards.push({ transform: `translateY(${top - c.y}px) scale(${scale})`, clipPath: `inset(0 0 ${Math.max(0, c.h - (foot - top) / scale)}px 0)` });   // the part still in the pocket ends inside it
+    envs.push({ transform: `translateY(${down}px)` });
+  }
+  return { cards, envs };
+}
+async function openEnvelope(lifted) {
+  const { cards, envs } = journey(), T = 2300, on = { duration: T, delay: 620, fill: 'both' };
+  const out = card.animate(cards, on); front.animate(envs, on); behind.animate(envs, on);
+  await flap.animate([{ transform: lifted === 'none' ? turned(0) : lifted }, { transform: turned(90) }], { duration: 440, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' }).finished;
+  flap.style.visibility = 'hidden'; inside.style.visibility = 'visible';
+  inside.animate([{ transform: turned(-90), filter: 'brightness(.7)' }, { transform: turned(0), filter: 'none' }], { duration: 560, easing: 'cubic-bezier(.15,.6,.3,1)', fill: 'backwards' });
+  const b = front.getBoundingClientRect(); for (let i = 0; i < 46; i++) petal(b.left + b.width * rand(.3, .7), b.top + b.height * rand(.1, .4), rand(-10, 10), rand(-13, -3), rand(2, 3.4));
+  await wait(T * .62); body.classList.add('shown'); for (let i = 0; i < 30; i++) petal(edgeX(), rand(-VH * .7, -20), 0, 1.5, rand(1.4, 2.4));
   await out.finished;
 }
-const bar = c => { document.querySelector('[name=theme-color]').content = c; };      // the browser's own bar follows the paper on screen
 async function open() {
   if (state !== 'sealed') return; state = 'opening';
-  hero.classList.add('opening'); hero.classList.remove('sealed-up'); body.classList.add('busy'); front.disabled = true;
-  if (!calm) await openEnvelope();
+  const lifted = calm ? '' : getComputedStyle(flap).transform; hero.classList.add('opening'); hero.classList.remove('sealed-up'); body.classList.add('busy'); front.disabled = true;
+  if (!calm) await openEnvelope(lifted);
   body.classList.add('shown'); body.classList.remove('sealed'); hero.classList.add('done'); hero.classList.remove('opening'); $('links').inert = $('again').inert = false; body.classList.remove('busy'); state = 'open';
-  bar('#e3d3bf'); [card, front, behind].forEach(x => x.getAnimations().forEach(a => a.cancel()));
+  inside.style.visibility = ''; [card, front, behind].forEach(x => x.getAnimations().forEach(a => a.cancel()));
   if (!calm) for (let i = 0; i < 8; i++) petal(edgeX(), rand(-VH, -20), 0, 1, 1.1, true);
 }
 function seal() {
-  P = []; px.clearRect(0, 0, VW, VH); for (const x of [flap, press]) x.getAnimations().forEach(a => a.cancel()); flap.style.visibility = ''; bar('#2f2d1b');
+  P = []; px.clearRect(0, 0, VW, VH); flap.getAnimations().forEach(a => a.cancel()); flap.style.visibility = inside.style.visibility = '';
   body.classList.add('sealed'); body.classList.remove('shown', 'busy'); hero.classList.remove('done', 'opening'); hero.classList.add('sealed-up'); $('links').inert = $('again').inert = true; front.disabled = false; state = 'sealed'; front.focus({ preventScroll: true });
 }
 hero.addEventListener('click', open); $('again').addEventListener('click', e => { e.stopPropagation(); seal(); }); addEventListener('resize', size); size();
@@ -224,7 +230,7 @@ const within = (ms, job) => Promise.race([job, new Promise(r => setTimeout(r, ms
 const pictures = [...hero.querySelectorAll('img')].map(p => (p.complete ? Promise.resolve() : new Promise(r => { p.onload = p.onerror = r; })).then(() => within(400, p.decode().catch(() => {}))));      // a new Chrome tab can sit on decode() for many seconds, so it only gets a moment
 const type = within(3000, Promise.all([document.fonts.load('17px Lora'), document.fonts.load('italic 17px Lora')]).catch(() => {}));
 within(15000, Promise.all([type, ...pictures])).then(() => {
-  requestAnimationFrame(loop); hero.classList.add('ready', 'sealed-up'); state = 'sealed';
+  requestAnimationFrame(loop); hero.classList.add('ready', 'sealed-up'); $('hint').textContent = 'Tap the envelope to open'; state = 'sealed';
 });
 }
 </script>
