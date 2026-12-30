@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sakshi &amp; Utkarsh's engagement</title>
-<meta name="claude:search" content="An animated engagement invitation for Sakshi and Utkarsh, 16 January 2027 in Hisar. A dark green paper envelope pressed with dahlias, or a charcoal or rose one with the dahlias in pink, peach and yellow, closed with a wax seal, opens to one embroidered card: a cusped arch hung with dahlias, lanterns, pavilions and a lake palace, in ivory and gold or in pink and peach. Also known as a digital engagement card, sagai invite or e-invite.">
+<meta name="claude:search" content="An animated engagement invitation for Sakshi and Utkarsh, 16 January 2027 in Hisar. A dark green paper envelope pressed with dahlias, or a charcoal, rose or leaf green one with the dahlias in pink, peach and yellow, closed with a wax seal, opens to one embroidered card: a cusped arch hung with dahlias, lanterns, pavilions and a lake palace, in ivory and gold or in pink and peach. Also known as a digital engagement card, sagai invite or e-invite.">
 <meta name="description" content="Together with their families, Sakshi and Utkarsh invite you to their engagement on Saturday, 16 January 2027, at Hotel Lazeez, Hisar.">
 <meta property="og:title" content="Sakshi &amp; Utkarsh are getting engaged">
 <meta property="og:description" content="Saturday, 16 January 2027, Hotel Lazeez, Hisar. Tap to open your invitation.">
@@ -87,7 +87,7 @@ a{color:var(--title)}
 /* choosing the colours; goes away once they are settled */
 .pick{position:absolute;z-index:4;left:50%;bottom:max(14px,3.4svh);transform:translateX(-50%);display:flex;padding:5px;border-radius:999px;background:var(--paper);box-shadow:0 3px 10px rgba(var(--cast),.35);opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;cursor:default}
 .sealed-up .pick{opacity:1;visibility:visible}
-.pick button{min-height:44px;padding:0 17px;border:0;border-radius:999px;background:none;color:var(--title);font:inherit;font-size:1rem;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .25s,color .25s}
+.pick button{min-height:44px;padding:0 min(17px,4vw);border:0;border-radius:999px;background:none;color:var(--title);font:inherit;font-size:1rem;line-height:1.2;white-space:nowrap;cursor:pointer;transition:background .25s,color .25s}
 .pick button[aria-pressed=true]{background:var(--title);color:var(--paper)}
 @media(max-height:560px){.pick{bottom:6px}}
 @media(max-height:480px){.pick{bottom:14px;left:auto;right:14px;transform:none;flex-direction:column;border-radius:28px}}
@@ -135,7 +135,7 @@ a{color:var(--title)}
     </div>
     <button class="env front" id="front" type="button" aria-label="Open the invitation"><img src="assets/green/pocket.webp" alt=""><img class="flap" id="flap" src="assets/green/flap.webp" alt=""></button>
     <p class="line below" id="hint">One moment</p>
-    <div class="pick" id="pick" role="group" aria-label="Colour of the envelope"><button type="button" value="green" aria-pressed="true">Green</button><button type="button" value="pink" aria-pressed="false">Charcoal</button><button type="button" value="rose" aria-pressed="false">Rose</button></div>
+    <div class="pick" id="pick" role="group" aria-label="Colour of the envelope"><button type="button" value="green" aria-pressed="true">Green</button><button type="button" value="pink" aria-pressed="false">Charcoal</button><button type="button" value="rose" aria-pressed="false">Rose</button><button type="button" value="leaf" aria-pressed="false">Leaf</button></div>
   </div>
 
 </main>
@@ -235,10 +235,10 @@ function seal() {
 }
 hero.addEventListener('click', open); $('again').addEventListener('click', e => { e.stopPropagation(); seal(); }); addEventListener('resize', size); size();
 
-/* ---------- the colours: green, or charcoal and pink with #pink in the link, or rose with #rose ---------- */
-const LOOKS = ['green', 'pink', 'rose'], ROSE = ['pocket.webp', 'flap.webp', 'inside.webp'];      // rose has its own envelope and shares the rest with pink
+/* ---------- the colours: green, or charcoal and pink with #pink in the link, or #rose, or #leaf ---------- */
+const LOOKS = ['green', 'pink', 'rose', 'leaf'], OWN = ['pocket.webp', 'flap.webp', 'inside.webp'];      // rose and leaf have their own envelopes and share the rest with pink
 let look = 'green', worn = 'green';
-const art = [...hero.querySelectorAll('img')], file = (p, l) => { const n = p.getAttribute('src').split('/').pop(); return `assets/${l === 'rose' && !ROSE.includes(n) ? 'pink' : l}/${n}`; };
+const art = [...hero.querySelectorAll('img')], file = (p, l) => { const n = p.getAttribute('src').split('/').pop(); return `assets/${l !== 'green' && !OWN.includes(n) ? 'pink' : l}/${n}`; };
 const fetched = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; }).then(() => {});
 const press = () => { for (const b of $('pick').children) b.setAttribute('aria-pressed', b.value === look); };
 const others = l => Promise.all([...art.map(p => file(p, l)), `assets/${l === 'green' ? l : 'pink'}/tile.webp`].map(fetched));
